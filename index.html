@@ -23,11 +23,9 @@
       transform-origin: 50% 50%;
     }
 
-    /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-thumb { background: #D8C9CB; border-radius: 999px; }
 
-    /* Print Rules */
     @media print {
       body { background: #FFFFFF !important; margin: 0; padding: 0; }
       .no-print { display: none !important; }
@@ -79,7 +77,7 @@
         </div>
         <div class="min-w-0">
           <h1 id="header-title" class="text-sm sm:text-base font-semibold text-[#2D2627] truncate">ระบบชำระเงินค่าชุดกีฬาและงานเลี้ยงวันปัจฉิมนิเทศ</h1>
-          <p class="text-[11px] sm:text-xs text-[#6B5E60] truncate">ชุดกีฬา 270 · โต๊ะจีน 200 · ของที่ระลึก 150 · บำรุงสโมสร 30 (รวม 650 บาท)</p>
+          <p class="text-[11px] sm:text-xs text-[#6B5E60] truncate">ชุดกีฬา 300฿ (ชุด 270 + สโมสร 30) · งานปัจฉิม 350฿ (โต๊ะจีน 200 + ของที่ระลึก 150) · รวม 650฿</p>
         </div>
       </div>
 
@@ -126,7 +124,7 @@
           </div>
         </div>
 
-        <div id="cd-boxes" class="grid grid-cols-4 gap-2 w-full sm:w-auto">
+        <div class="grid grid-cols-4 gap-2 w-full sm:w-auto">
           <div class="bg-[#FAF8F8] border border-[#EDE4E5] rounded-xl px-3 py-2 text-center min-w-[62px]">
             <div id="cd-days" class="text-lg sm:text-xl font-bold text-[#9F1239] leading-none">--</div>
             <div class="text-[10px] text-[#6B5E60] mt-1">วัน</div>
@@ -168,10 +166,10 @@
         </form>
       </section>
 
-      <!-- Workspace (Shown after student found) -->
+      <!-- Workspace -->
       <div id="workspace" class="hidden space-y-5">
 
-        <!-- Profile & Summary -->
+        <!-- Profile & Summary (2 Consolidated Cards) -->
         <section class="card rounded-2xl p-5 sm:p-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#F2EAEB]">
             <div>
@@ -189,19 +187,16 @@
             </div>
           </div>
 
-          <div id="status-cards" class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-4"></div>
+          <div id="status-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mt-4"></div>
         </section>
 
-        <!-- Step 2: Dual Sportswear Preview & Selection -->
+        <!-- Step 2: Dual Sportswear Preview -->
         <section class="card rounded-2xl p-5 sm:p-6 space-y-5">
           <div class="flex items-center gap-2.5">
             <span class="w-6 h-6 rounded-full bg-[#9F1239] text-white text-xs font-semibold inline-flex items-center justify-center">2</span>
-            <div>
-              <h2 class="text-base font-semibold text-[#2D2627]">แบบชุดกีฬาและรายละเอียดการสั่งจอง (เสื้อ + กางเกง 270 บาท)</h2>
-            </div>
+            <h2 class="text-base font-semibold text-[#2D2627]">แบบชุดกีฬาและรายละเอียดการสั่งจอง (ชุดกีฬา 270 + บำรุงสโมสร 30 = 300 บาท)</h2>
           </div>
 
-          <!-- Dual Visuals -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <!-- Left: Designed Artwork -->
             <div class="rounded-2xl border border-[#EDE4E5] bg-[#FAF8F8] p-4 flex flex-col">
@@ -221,7 +216,7 @@
               </div>
             </div>
 
-            <!-- Right: Live SVG Back Preview (Jersey + Shorts) -->
+            <!-- Right: Live SVG Back Preview -->
             <div class="rounded-2xl border border-[#EDE4E5] bg-[#FAF8F8] p-4 flex flex-col">
               <div class="flex items-center justify-between mb-2.5">
                 <span class="text-xs font-semibold text-[#5C5052]">ตัวอย่างด้านหลังชุดกีฬา (เรียลไทม์)</span>
@@ -240,39 +235,28 @@
                     </linearGradient>
                   </defs>
 
-                  <!-- Jersey Back -->
                   <path d="M74 14 L92 9 Q110 21 128 9 L146 14 L184 42 L166 74 L148 64 L148 152 L72 152 L72 64 L54 74 L36 42 Z"
                         fill="url(#jerseyGrad)" stroke="#5C1324" stroke-width="2" stroke-linejoin="round" />
-                  <!-- Collar & Sleeve Trim -->
                   <path d="M92 9 Q110 22 128 9" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" />
                   <path d="M38 44 L56 71" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.85" />
                   <path d="M182 44 L164 71" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.85" />
-                  <!-- Side Athletic Stripes -->
                   <rect x="73" y="68" width="4" height="82" fill="#FFFFFF" opacity="0.22" rx="1" />
                   <rect x="143" y="68" width="4" height="82" fill="#FFFFFF" opacity="0.22" rx="1" />
-                  <!-- Back Print Name -->
                   <text id="svg-shirt-name" x="110" y="57" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="600" letter-spacing="1.2">YOUR NAME</text>
-                  <!-- Back Print Number -->
                   <text id="svg-shirt-num" x="110" y="118" text-anchor="middle" fill="#FFFFFF" font-size="48" font-weight="700">00</text>
-                  <!-- Hem Line -->
                   <line x1="73" y1="146" x2="147" y2="146" stroke="#FFFFFF" stroke-width="1" opacity="0.35" />
 
-                  <!-- Shorts Back -->
                   <path d="M74 166 L146 166 L154 246 L117 246 L110 212 L103 246 L66 246 Z"
                         fill="url(#shortsGrad)" stroke="#111827" stroke-width="2" stroke-linejoin="round" />
-                  <!-- Waistband -->
                   <rect x="74" y="166" width="72" height="10" fill="#881337" rx="1" />
-                  <!-- Side Stripes -->
                   <path d="M74 176 L67 245" stroke="#9F1239" stroke-width="3" />
                   <path d="M146 176 L153 245" stroke="#9F1239" stroke-width="3" />
-                  <!-- Right Leg Number -->
                   <text id="svg-short-num" x="133" y="230" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="700">00</text>
                 </svg>
               </div>
             </div>
           </div>
 
-          <!-- Size & Print Inputs -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-1">
             <div class="lg:col-span-6">
               <label class="block text-xs font-medium text-[#5C5052] mb-1.5">เลือกไซส์ชุดกีฬา</label>
@@ -298,31 +282,26 @@
             <h2 class="text-base font-semibold text-[#2D2627]">เลือกรูปแบบการชำระเงินและแนบหลักฐานการโอน</h2>
           </div>
 
-          <!-- Fully Paid State -->
           <div id="fully-paid-banner" class="hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-6 text-center space-y-1.5">
             <div class="w-11 h-11 rounded-full bg-emerald-100 text-emerald-700 mx-auto flex items-center justify-center">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
             </div>
-            <h3 class="text-base font-semibold text-emerald-800">ชำระเงินครบทั้ง 4 รายการ (650 บาท) เรียบร้อยแล้ว</h3>
+            <h3 class="text-base font-semibold text-emerald-800">ชำระเงินครบทั้ง 2 รายการ (650 บาท) เรียบร้อยแล้ว</h3>
             <p class="text-xs text-emerald-700">สามารถตรวจสอบประวัติและพิมพ์ใบเสร็จรับเงินได้จากส่วนด้านล่าง</p>
           </div>
 
-          <!-- Expired State -->
           <div id="deadline-expired-banner" class="hidden rounded-2xl bg-rose-50 border border-rose-200 p-5 text-center space-y-1">
             <h3 class="text-sm font-semibold text-[#9F1239]">หมดระยะเวลาการรับชำระเงินผ่านระบบแล้ว</h3>
             <p class="text-xs text-[#6B5E60]">กรุณาติดต่อเหรัญญิกโดยตรงหากต้องการดำเนินการเพิ่มเติม</p>
           </div>
 
-          <!-- Active Payment Form -->
           <div id="payment-form-body" class="space-y-5">
-            <!-- Mode Tabs -->
             <div class="grid grid-cols-3 gap-1.5 bg-[#F4EFF0] p-1 rounded-xl border border-[#EDE4E5]">
               <button type="button" id="mode-all" onclick="setPayMode('all')" class="py-2 rounded-lg text-xs sm:text-sm font-medium transition">ชำระคงเหลือทั้งหมด</button>
               <button type="button" id="mode-select" onclick="setPayMode('select')" class="py-2 rounded-lg text-xs sm:text-sm font-medium transition">เลือกเฉพาะรายการ</button>
               <button type="button" id="mode-installment" onclick="setPayMode('installment')" class="py-2 rounded-lg text-xs sm:text-sm font-medium transition">ผ่อนชำระ</button>
             </div>
 
-            <!-- Installment Auto Allocate -->
             <div id="installment-helper" class="hidden rounded-xl bg-amber-50 border border-amber-200 p-3.5 flex flex-col sm:flex-row sm:items-center gap-3">
               <div class="flex-1">
                 <div class="text-xs font-semibold text-amber-900">กรอกยอดรวมที่ต้องการผ่อนชำระในงวดนี้</div>
@@ -336,12 +315,10 @@
               </div>
             </div>
 
-            <!-- Items -->
             <div id="payment-items-list" class="space-y-2.5"></div>
 
-            <!-- QR & Slip Upload -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-[#F2EAEB]">
-              <!-- Left: QR Code -->
+              <!-- Left: PromptPay QR -->
               <div class="rounded-2xl border border-[#EDE4E5] bg-[#FAF8F8] p-5 flex flex-col items-center text-center">
                 <div class="w-full rounded-lg bg-[#9F1239] text-white px-3 py-2 text-xs font-medium flex items-center justify-between mb-4">
                   <span>Thai QR Payment</span>
@@ -361,7 +338,7 @@
                 </div>
               </div>
 
-              <!-- Right: Slip & Submit -->
+              <!-- Right: Slip Direct Link & Submit -->
               <div class="space-y-4">
                 <div>
                   <label class="block text-xs font-medium text-[#5C5052] mb-1.5">วันและเวลาที่โอนเงิน (ตามสลิป)</label>
@@ -441,11 +418,15 @@
           </svg>
         </div>
         <h2 class="text-lg font-semibold text-[#2D2627]">เข้าสู่ระบบเหรัญญิก</h2>
-        <p class="text-xs text-[#6B5E60] mt-1 mb-5">กรุณากรอกรหัสผ่านเหรัญญิกเพื่อดูยอดรวม ตรวจสลิป และจัดการรายการสั่งผลิต</p>
+        <p class="text-xs text-[#6B5E60] mt-1 mb-5">กรุณากรอกรหัสผ่านเพื่อดูยอดรวม ตรวจสลิป และจัดการรายการสั่งผลิต</p>
 
         <form onsubmit="loginAdmin(event)" class="space-y-3 text-left">
           <input id="admin-password-input" type="password" required placeholder="รหัสผ่านเหรัญญิก"
             class="w-full rounded-xl border border-[#DFD4D6] bg-[#FAF8F8] focus:bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#9F1239]/25 focus:border-[#9F1239]" />
+          <label class="inline-flex items-center gap-2 text-xs text-[#6B5E60] cursor-pointer select-none">
+            <input type="checkbox" onchange="togglePassword('admin-password-input', this.checked)" class="rounded border-[#DFD4D6] text-[#9F1239] focus:ring-[#9F1239]" />
+            <span>แสดงรหัสผ่าน</span>
+          </label>
           <p id="admin-login-error" class="hidden text-xs text-rose-700 font-medium"></p>
           <button type="submit" class="w-full py-3 rounded-xl bg-[#9F1239] hover:bg-[#881337] text-white text-sm font-semibold transition">
             ยืนยันและเข้าสู่แดชบอร์ด
@@ -455,7 +436,6 @@
 
       <!-- Authenticated Admin Content -->
       <div id="admin-content" class="hidden space-y-5">
-        <!-- Toolbar -->
         <section class="card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 class="text-base font-semibold text-[#2D2627]">แดชบอร์ดสรุปยอดสำหรับเหรัญญิก</h2>
@@ -469,33 +449,34 @@
           </div>
         </section>
 
-        <!-- KPIs -->
         <div id="admin-kpis" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
 
-        <!-- Category Revenue & Size Breakdown -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-          <section class="card rounded-2xl p-5 lg:col-span-5">
-            <h3 class="text-sm font-semibold text-[#2D2627] mb-3.5">ยอดจัดเก็บแยกตามหมวดหมู่</h3>
-            <div id="admin-category-bars" class="space-y-3"></div>
+          <section class="card rounded-2xl p-5 lg:col-span-5 flex flex-col justify-between">
+            <div>
+              <h3 class="text-sm font-semibold text-[#2D2627] mb-3.5">ยอดจัดเก็บแยกตาม 2 หมวดหมู่</h3>
+              <div id="admin-category-bars" class="space-y-4"></div>
+            </div>
+            <p class="text-[11px] text-[#8C7E80] mt-4 pt-3 border-t border-[#F2EAEB]">
+              * ชุดกีฬา 300฿ (ชุด 270 + สโมสร 30) · งานปัจฉิม 350฿ (โต๊ะจีน 200 + ของที่ระลึก 150)
+            </p>
           </section>
           <section class="card rounded-2xl p-5 lg:col-span-7">
             <h3 class="text-sm font-semibold text-[#2D2627] mb-3.5">สรุปจำนวนไซส์ชุดกีฬาสำหรับสั่งโรงงาน</h3>
             <div id="admin-size-grid" class="grid grid-cols-4 gap-2"></div>
-            <p class="text-[11px] text-[#8C7E80] mt-3">* ตัวเลขบน = จำนวนที่เลือกไซส์ไว้ทั้งหมด / ตัวเลขล่าง = ชำระค่าชุดกีฬาครบ 270 บาทแล้ว</p>
+            <p class="text-[11px] text-[#8C7E80] mt-3">* ตัวเลขบน = จำนวนที่เลือกไซส์ไว้ทั้งหมด / ตัวเลขล่าง = ชำระค่าชุดกีฬาครบ 300 บาทแล้ว</p>
           </section>
         </div>
 
-        <!-- Data Tables -->
         <section class="card rounded-2xl p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#F2EAEB] pb-3">
             <div class="flex gap-1.5 bg-[#F4EFF0] p-1 rounded-xl border border-[#EDE4E5]">
               <button id="admin-subtab-students" onclick="switchAdminSubtab('students')" class="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-white text-[#9F1239] shadow-sm transition">รายชื่อนักเรียน</button>
               <button id="admin-subtab-payments" onclick="switchAdminSubtab('payments')" class="px-3.5 py-1.5 rounded-lg text-xs font-medium text-[#6B5E60] transition">
-                รายการแจ้งโอน & ตรวจสลิป <span id="pending-badge" class="ml-1 hidden px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px]"></span>
+                รายการแจ้งโอน &amp; ตรวจสลิป <span id="pending-badge" class="ml-1 hidden px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px]"></span>
               </button>
             </div>
 
-            <!-- Filters -->
             <div id="admin-student-filters" class="flex flex-wrap gap-2">
               <input id="admin-search" type="text" placeholder="ค้นหาชื่อ / รหัส..." oninput="renderAdminStudents()"
                 class="rounded-xl border border-[#DFD4D6] px-3 py-1.5 text-xs focus:outline-none focus:border-[#9F1239]" />
@@ -520,19 +501,16 @@
             </div>
           </div>
 
-          <!-- Students Table -->
           <div id="admin-students-wrap" class="overflow-x-auto">
-            <table class="w-full text-xs text-left border-collapse min-w-[740px]">
+            <table class="w-full text-xs text-left border-collapse min-w-[680px]">
               <thead>
                 <tr class="bg-[#FAF8F8] text-[#5C5052] border-y border-[#EDE4E5]">
                   <th class="py-2.5 px-3">รหัส</th>
                   <th class="py-2.5 px-3">ชื่อ-นามสกุล</th>
                   <th class="py-2.5 px-3">ห้อง</th>
                   <th class="py-2.5 px-3">ไซส์ / สกรีน / เบอร์</th>
-                  <th class="py-2.5 px-3 text-right">ชุดกีฬา</th>
-                  <th class="py-2.5 px-3 text-right">โต๊ะจีน</th>
-                  <th class="py-2.5 px-3 text-right">ของที่ระลึก</th>
-                  <th class="py-2.5 px-3 text-right">สโมสร</th>
+                  <th class="py-2.5 px-3 text-right">ชุดกีฬา (300)</th>
+                  <th class="py-2.5 px-3 text-right">งานปัจฉิม (350)</th>
                   <th class="py-2.5 px-3 text-right">รวมชำระ</th>
                   <th class="py-2.5 px-3 text-center">สถานะ</th>
                 </tr>
@@ -541,14 +519,13 @@
             </table>
           </div>
 
-          <!-- Payments Table -->
           <div id="admin-payments-wrap" class="hidden overflow-x-auto">
             <table class="w-full text-xs text-left border-collapse min-w-[820px]">
               <thead>
                 <tr class="bg-[#FAF8F8] text-[#5C5052] border-y border-[#EDE4E5]">
                   <th class="py-2.5 px-3">เลขใบเสร็จ / เวลาโอน</th>
                   <th class="py-2.5 px-3">นักเรียน</th>
-                  <th class="py-2.5 px-3">รูปแบบ</th>
+                  <th class="py-2.5 px-3">รูปแบบ / รายการ</th>
                   <th class="py-2.5 px-3 text-right">ยอดเงิน</th>
                   <th class="py-2.5 px-3">สลิป</th>
                   <th class="py-2.5 px-3">หมายเหตุ</th>
@@ -676,7 +653,7 @@
                 <th class="py-2 px-2 border border-[#DFD4D6]">ไซส์</th>
                 <th class="py-2 px-2 border border-[#DFD4D6] text-left">สกรีนหลังเสื้อ</th>
                 <th class="py-2 px-2 border border-[#DFD4D6]">เบอร์</th>
-                <th class="py-2 px-2 border border-[#DFD4D6]">สถานะค่าชุดกีฬา</th>
+                <th class="py-2 px-2 border border-[#DFD4D6]">สถานะชุดกีฬา (300฿)</th>
               </tr>
             </thead>
             <tbody id="factory-tbody"></tbody>
@@ -699,11 +676,14 @@
         <button type="button" onclick="closeSettingsModal()" class="text-[#8C7E80] hover:text-[#2D2627] text-lg leading-none px-1">×</button>
       </div>
 
-      <!-- Password Gate for Settings -->
       <form id="settings-gate" onsubmit="loginSettings(event)" class="space-y-3.5">
-        <p class="text-xs text-[#6B5E60]">กรุณากรอกรหัสผ่านตั้งค่าระบบเพื่อป้องกันการแก้ไขข้อมูลบัญชีรับเงิน กำหนดเวลา และรูปภาพแบบชุดกีฬา</p>
+        <p class="text-xs text-[#6B5E60]">กรุณากรอกรหัสผ่านเพื่อป้องกันการแก้ไขข้อมูลบัญชีรับเงิน กำหนดเวลา และรูปภาพแบบชุดกีฬา</p>
         <input id="settings-password-input" type="password" required placeholder="รหัสผ่านตั้งค่าระบบ"
           class="w-full rounded-xl border border-[#DFD4D6] bg-[#FAF8F8] focus:bg-white px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#9F1239]/25 focus:border-[#9F1239]" />
+        <label class="inline-flex items-center gap-2 text-xs text-[#6B5E60] cursor-pointer select-none">
+          <input type="checkbox" onchange="togglePassword('settings-password-input', this.checked)" class="rounded border-[#DFD4D6] text-[#9F1239] focus:ring-[#9F1239]" />
+          <span>แสดงรหัสผ่าน</span>
+        </label>
         <p id="settings-login-error" class="hidden text-xs text-rose-700 font-medium"></p>
         <div class="flex gap-2 pt-1">
           <button type="submit" class="flex-1 py-2.5 rounded-xl bg-[#9F1239] hover:bg-[#881337] text-white text-sm font-semibold transition">ปลดล็อกการตั้งค่า</button>
@@ -711,10 +691,9 @@
         </div>
       </form>
 
-      <!-- Authenticated Settings Form -->
       <form id="settings-form" onsubmit="saveSettings(event)" class="hidden space-y-3.5 text-sm">
         <div>
-          <label class="block text-xs font-medium text-[#5C5052] mb-1">ชื่อโครงการ (หัวเว็บ & ใบเสร็จ)</label>
+          <label class="block text-xs font-medium text-[#5C5052] mb-1">ชื่อโครงการ (หัวเว็บ &amp; ใบเสร็จ)</label>
           <input id="cfg-event-title" type="text" required
             class="w-full rounded-xl border border-[#DFD4D6] px-3.5 py-2 text-sm focus:outline-none focus:border-[#9F1239]" />
         </div>
@@ -776,17 +755,15 @@
     // ==================== ตั้งค่าจุดเดียวก่อนขึ้น GitHub Pages ====================
     const GAS_URL = 'https://script.google.com/macros/s/AKfycbweMDxxRG3CtMu2pCUf3DHlYCLqMYhCi7tfldidx_8kbzxOzfnXouppHyxBGNbDVfGS/exec'; // นำ Web App URL (ลงท้าย /exec) จาก Apps Script มาวางที่นี่
 
+    // รวมยอดเป็น 2 รายการหลัก (รวม 650 บาท)
     const ITEMS = [
-      { key: 'shirt',    label: 'ค่าชุดกีฬา (เสื้อ+กางเกง)', price: 270 },
-      { key: 'banquet',  label: 'ค่าโต๊ะจีน',                 price: 200 },
-      { key: 'souvenir', label: 'ค่าของที่ระลึก',             price: 150 },
-      { key: 'club',     label: 'ค่าบำรุงสโมสร',              price: 30  }
+      { key: 'sportswear', label: 'ชุดกีฬา',   sub: 'ชุดกีฬา 270 + บำรุงสโมสร 30',  price: 300 },
+      { key: 'graduation', label: 'งานปัจฉิม', sub: 'โต๊ะจีน 200 + ของที่ระลึก 150', price: 350 }
     ];
     const TOTAL_PRICE = 650;
     const SIZES = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL'];
     const THAI_MONTHS = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
 
-    // State
     let publicConfig = {
       promptpay_id: '',
       account_name: 'บัญชีเหรัญญิกงานปัจฉิมนิเทศ',
@@ -804,12 +781,10 @@
     let countdownInterval = null;
     let isDeadlineExpired = false;
 
-    // Session-only auth (ไม่เก็บลง localStorage เพื่อความปลอดภัย)
     let adminPassword = sessionStorage.getItem('grad_admin_pw') || '';
     let settingsPassword = sessionStorage.getItem('grad_settings_pw') || '';
     let adminData = null;
 
-    // ==================== INIT ====================
     window.addEventListener('DOMContentLoaded', () => {
       initProgressCircle();
       renderSizeButtons();
@@ -830,6 +805,10 @@
       return GAS_URL && GAS_URL.startsWith('https://script.google.com/');
     }
 
+    function togglePassword(inputId, show) {
+      document.getElementById(inputId).type = show ? 'text' : 'password';
+    }
+
     function escapeHtml(str) {
       return String(str === null || str === undefined ? '' : str)
         .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -839,6 +818,14 @@
     function safeHttpUrl(url) {
       const u = String(url || '').trim();
       return /^https?:\/\//i.test(u) ? u : '';
+    }
+
+    function parseDeadlineThailand(str) {
+      const s = String(str || '').trim().replace(' ', 'T');
+      if (!s) return null;
+      const iso = s.length === 16 ? s + ':00+07:00' : (s.includes('+') || s.endsWith('Z') ? s : s + '+07:00');
+      const d = new Date(iso);
+      return isNaN(d.getTime()) ? null : d;
     }
 
     function setDefaultDateTime() {
@@ -851,8 +838,8 @@
     // ==================== API HELPER ====================
     async function apiGet(queryParams) {
       if (!isGasConfigured()) throw new Error('ยังไม่ได้ตั้งค่า GAS_URL ในไฟล์ index.html');
-      const qs = new URLSearchParams(queryParams).toString();
-      const res = await fetch(`${GAS_URL}?${qs}`, { method: 'GET', cache: 'no-store' });
+      const qs = new URLSearchParams({ ...queryParams, _t: Date.now() }).toString();
+      const res = await fetch(`${GAS_URL}?${qs}`, { method: 'GET' });
       return await res.json();
     }
 
@@ -870,9 +857,7 @@
     async function loadPublicConfig() {
       try {
         const data = await apiGet({ action: 'getPublicConfig' });
-        if (data.success && data.config) {
-          applyPublicConfig(data.config);
-        }
+        if (data.success && data.config) applyPublicConfig(data.config);
       } catch (err) {
         document.getElementById('cd-deadline-text').textContent = 'ไม่สามารถโหลดกำหนดการได้';
       }
@@ -884,7 +869,6 @@
       document.getElementById('rcp-event-title').textContent = publicConfig.event_title;
       document.title = publicConfig.event_title;
 
-      // Design Artwork Image
       const dUrl = safeHttpUrl(publicConfig.design_image_url);
       const dImg = document.getElementById('design-img');
       const dPh = document.getElementById('design-placeholder');
@@ -921,8 +905,8 @@
         return;
       }
 
-      const target = new Date(`${deadlineStr}:00+07:00`);
-      if (isNaN(target.getTime())) {
+      const target = parseDeadlineThailand(deadlineStr);
+      if (!target) {
         deadlineText.textContent = 'รูปแบบวันเวลาปิดรับไม่ถูกต้อง';
         return;
       }
@@ -946,18 +930,12 @@
         }
 
         isDeadlineExpired = false;
-        const d = Math.floor(diff / 86400000);
-        const h = Math.floor((diff % 86400000) / 3600000);
-        const m = Math.floor((diff % 3600000) / 60000);
-        const s = Math.floor((diff % 60000) / 1000);
+        document.getElementById('cd-days').textContent = pad(Math.floor(diff / 86400000));
+        document.getElementById('cd-hours').textContent = pad(Math.floor((diff % 86400000) / 3600000));
+        document.getElementById('cd-mins').textContent = pad(Math.floor((diff % 3600000) / 60000));
+        document.getElementById('cd-secs').textContent = pad(Math.floor((diff % 60000) / 1000));
 
-        document.getElementById('cd-days').textContent = pad(d);
-        document.getElementById('cd-hours').textContent = pad(h);
-        document.getElementById('cd-mins').textContent = pad(m);
-        document.getElementById('cd-secs').textContent = pad(s);
-
-        const urgent = diff < 48 * 3600000;
-        if (urgent) {
+        if (diff < 48 * 3600000) {
           label.textContent = 'ใกล้หมดเวลาการชำระเงิน (เหลือน้อยกว่า 48 ชั่วโมง)';
           label.className = 'text-xs font-semibold text-amber-800';
           section.className = 'card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-l-4 border-l-amber-500 bg-amber-50/40';
@@ -1098,18 +1076,24 @@
           ? 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800'
           : 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-[#9F1239]';
 
+      // 2 Consolidated Status Cards
       document.getElementById('status-cards').innerHTML = ITEMS.map(item => {
         const paid = Number(s[`paid_${item.key}`]) || 0;
         const rem = Math.max(0, item.price - paid);
         const pct = Math.min(100, Math.round((paid / item.price) * 100));
         const done = rem === 0;
         return `
-          <div class="rounded-xl p-3.5 border ${done ? 'bg-emerald-50/60 border-emerald-200' : 'bg-[#FAF8F8] border-[#EDE4E5]'}">
-            <div class="flex items-center justify-between gap-1 text-xs mb-1">
-              <span class="font-medium text-[#5C5052] truncate">${item.label.replace(' (เสื้อ+กางเกง)', '')}</span>
-              <span class="shrink-0 font-semibold ${done ? 'text-emerald-700' : 'text-[#9F1239]'}">${done ? 'ครบ' : `-${rem}`}</span>
+          <div class="rounded-xl p-4 border ${done ? 'bg-emerald-50/60 border-emerald-200' : 'bg-[#FAF8F8] border-[#EDE4E5]'}">
+            <div class="flex items-start justify-between gap-2 mb-1.5">
+              <div>
+                <div class="text-sm font-semibold text-[#2D2627]">${item.label}</div>
+                <div class="text-[11px] text-[#6B5E60]">${item.sub}</div>
+              </div>
+              <span class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-semibold ${done ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-[#9F1239]'}">
+                ${done ? 'ชำระครบแล้ว' : `ค้าง ${rem} ฿`}
+              </span>
             </div>
-            <div class="text-sm font-bold text-[#2D2627]">${paid} <span class="text-xs font-normal text-[#8C7E80]">/ ${item.price} ฿</span></div>
+            <div class="text-base font-bold text-[#2D2627] mt-2">${paid.toLocaleString()} <span class="text-xs font-normal text-[#8C7E80]">/ ${item.price} บาท</span></div>
             <div class="w-full h-1.5 bg-[#EAE0E2] rounded-full mt-2 overflow-hidden">
               <div class="h-full ${done ? 'bg-emerald-500' : 'bg-[#9F1239]'}" style="width:${pct}%"></div>
             </div>
@@ -1157,7 +1141,7 @@
 
       const nameEl = document.getElementById('svg-shirt-name');
       nameEl.textContent = txt || 'YOUR NAME';
-      nameEl.setAttribute('font-size', txt.length > 11 ? '8.5' : txt.length > 8 ? '10' : '11.5');
+      nameEl.setAttribute('font-size', txt.length > 12 ? '8' : txt.length > 9 ? '9.5' : '11.5');
 
       const displayNum = num || '00';
       document.getElementById('svg-shirt-num').textContent = displayNum;
@@ -1200,38 +1184,38 @@
 
         if (payMode === 'all') {
           return `
-            <div class="flex items-center justify-between p-3.5 rounded-xl border ${disabled ? 'bg-[#FAF8F8] border-[#EDE4E5] opacity-60' : 'bg-[#FFF1F2]/50 border-[#FBCFE8]'}">
+            <div class="flex items-center justify-between p-4 rounded-xl border ${disabled ? 'bg-[#FAF8F8] border-[#EDE4E5] opacity-60' : 'bg-[#FFF1F2]/50 border-[#FBCFE8]'}">
               <div>
-                <div class="text-sm font-medium text-[#2D2627]">${item.label}</div>
-                <div class="text-xs text-[#6B5E60]">ชำระแล้ว ${paid} / ${item.price} บาท</div>
+                <div class="text-sm font-semibold text-[#2D2627]">${item.label} <span class="text-xs font-normal text-[#6B5E60]">(${item.sub})</span></div>
+                <div class="text-xs text-[#6B5E60] mt-0.5">ชำระแล้ว ${paid} / ${item.price} บาท</div>
               </div>
-              <div class="font-semibold text-sm ${disabled ? 'text-emerald-700' : 'text-[#9F1239]'}">${disabled ? 'ครบแล้ว' : `${rem} บาท`}</div>
+              <div class="font-bold text-sm shrink-0 ml-3 ${disabled ? 'text-emerald-700' : 'text-[#9F1239]'}">${disabled ? 'ครบแล้ว' : `${rem} บาท`}</div>
             </div>`;
         }
 
         if (payMode === 'select') {
           return `
-            <label class="flex items-center justify-between p-3.5 rounded-xl border cursor-pointer transition ${disabled ? 'bg-[#FAF8F8] border-[#EDE4E5] opacity-60 cursor-not-allowed' : 'bg-white border-[#EDE4E5] hover:border-[#9F1239]'}">
+            <label class="flex items-center justify-between p-4 rounded-xl border cursor-pointer transition ${disabled ? 'bg-[#FAF8F8] border-[#EDE4E5] opacity-60 cursor-not-allowed' : 'bg-white border-[#EDE4E5] hover:border-[#9F1239]'}">
               <div class="flex items-center gap-3">
                 <input type="checkbox" id="pay-chk-${item.key}" ${disabled ? 'disabled' : ''} onchange="recalculateTotalAndQR()"
                   class="w-4 h-4 rounded border-[#DFD4D6] text-[#9F1239] focus:ring-[#9F1239]" />
                 <div>
-                  <div class="text-sm font-medium text-[#2D2627]">${item.label}</div>
-                  <div class="text-xs text-[#6B5E60]">คงเหลือ ${rem} บาท (จาก ${item.price} บาท)</div>
+                  <div class="text-sm font-semibold text-[#2D2627]">${item.label} <span class="text-xs font-normal text-[#6B5E60]">(${item.sub})</span></div>
+                  <div class="text-xs text-[#6B5E60] mt-0.5">คงเหลือ ${rem} บาท (จาก ${item.price} บาท)</div>
                 </div>
               </div>
-              <span class="font-semibold text-sm ${disabled ? 'text-emerald-700' : 'text-[#2D2627]'}">${disabled ? 'ครบแล้ว' : `${rem} ฿`}</span>
+              <span class="font-bold text-sm shrink-0 ml-3 ${disabled ? 'text-emerald-700' : 'text-[#2D2627]'}">${disabled ? 'ครบแล้ว' : `${rem} ฿`}</span>
             </label>`;
         }
 
         return `
-          <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl border ${disabled ? 'bg-[#FAF8F8] border-[#EDE4E5] opacity-60' : 'bg-white border-[#EDE4E5]'}">
+          <div class="flex items-center justify-between gap-3 p-4 rounded-xl border ${disabled ? 'bg-[#FAF8F8] border-[#EDE4E5] opacity-60' : 'bg-white border-[#EDE4E5]'}">
             <div>
-              <div class="text-sm font-medium text-[#2D2627]">${item.label}</div>
-              <div class="text-xs text-[#6B5E60]">คงเหลือสูงสุด ${rem} บาท</div>
+              <div class="text-sm font-semibold text-[#2D2627]">${item.label} <span class="text-xs font-normal text-[#6B5E60]">(${item.sub})</span></div>
+              <div class="text-xs text-[#6B5E60] mt-0.5">คงเหลือสูงสุด ${rem} บาท</div>
             </div>
-            <div class="flex items-center gap-1.5">
-              <input type="number" id="pay-num-${item.key}" min="0" max="${rem}" step="1" value="0" ${disabled ? 'disabled' : ''}
+            <div class="flex items-center gap-1.5 shrink-0">
+              <input type="number" id="pay-num-${item.key}" min="0" max="${rem}" step="1" value="" placeholder="0" ${disabled ? 'disabled' : ''}
                 oninput="clampInstallment('${item.key}', ${rem})"
                 class="w-24 rounded-xl border border-[#DFD4D6] px-3 py-2 text-right text-sm font-semibold focus:outline-none focus:border-[#9F1239] disabled:bg-[#F4EFF0]" />
               <span class="text-xs text-[#6B5E60]">฿</span>
@@ -1242,10 +1226,11 @@
 
     function clampInstallment(key, maxRem) {
       const el = document.getElementById(`pay-num-${key}`);
-      let v = parseInt(el.value, 10);
-      if (isNaN(v) || v < 0) v = 0;
-      if (v > maxRem) v = maxRem;
-      el.value = v;
+      if (el.value !== '') {
+        let v = parseInt(el.value, 10);
+        if (isNaN(v) || v < 0) el.value = '0';
+        else if (v > maxRem) el.value = String(maxRem);
+      }
       recalculateTotalAndQR();
     }
 
@@ -1257,14 +1242,14 @@
         const rem = Math.max(0, item.price - (Number(currentStudent[`paid_${item.key}`]) || 0));
         const alloc = Math.min(lump, rem);
         const el = document.getElementById(`pay-num-${item.key}`);
-        if (el) el.value = alloc;
+        if (el) el.value = alloc > 0 ? String(alloc) : '';
         lump -= alloc;
       });
       recalculateTotalAndQR();
     }
 
     function getPayBreakdown() {
-      const bd = { shirt: 0, banquet: 0, souvenir: 0, club: 0, total: 0 };
+      const bd = { sportswear: 0, graduation: 0, total: 0 };
       if (!currentStudent) return bd;
       ITEMS.forEach(item => {
         const rem = Math.max(0, item.price - (Number(currentStudent[`paid_${item.key}`]) || 0));
@@ -1421,7 +1406,7 @@
     async function submitPayment() {
       const bd = getPayBreakdown();
       if (bd.total <= 0) return alert('กรุณาเลือกรายการหรือระบุยอดเงินมากกว่า 0 บาท');
-      if (bd.shirt > 0 && !selectedSize) return alert('กรุณาเลือกไซส์ชุดกีฬาในขั้นตอนที่ 2 ก่อนยืนยันการชำระเงิน');
+      if (bd.sportswear > 0 && !selectedSize) return alert('กรุณาเลือกไซส์ชุดกีฬาในขั้นตอนที่ 2 ก่อนยืนยันการชำระเงิน');
 
       const directUrl = safeHttpUrl(document.getElementById('slip-direct-url').value);
       if (slipTab === 'upload' && !slipBase64) return alert('กรุณาเลือกรูปสลิปการโอนเงิน');
@@ -1435,10 +1420,8 @@
         action: 'submitPayment',
         student_id: currentStudent.student_id,
         pay_type: payTypeMap[payMode],
-        pay_shirt: bd.shirt,
-        pay_banquet: bd.banquet,
-        pay_souvenir: bd.souvenir,
-        pay_club: bd.club,
+        pay_sportswear: bd.sportswear,
+        pay_graduation: bd.graduation,
         shirt_size: selectedSize,
         shirt_text: document.getElementById('shirt-text').value.trim().toUpperCase(),
         shirt_number: document.getElementById('shirt-number').value.trim(),
@@ -1486,7 +1469,7 @@
                 <span class="px-2 py-0.5 rounded-md bg-white border border-[#EDE4E5] text-[11px] text-[#5C5052]">${escapeHtml(h.pay_type)}</span>
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${vCls}">${escapeHtml(vStatus)}</span>
               </div>
-              <div class="text-xs text-[#6B5E60]">โอนเมื่อ ${escapeHtml(h.payment_datetime)} · ชุดกีฬา ${h.pay_shirt}฿ · โต๊ะจีน ${h.pay_banquet}฿ · ของที่ระลึก ${h.pay_souvenir}฿ · สโมสร ${h.pay_club}฿</div>
+              <div class="text-xs text-[#6B5E60]">โอนเมื่อ ${escapeHtml(h.payment_datetime)} · ชุดกีฬา ${h.pay_sportswear}฿ · งานปัจฉิม ${h.pay_graduation}฿</div>
             </div>
             <div class="flex items-center justify-between sm:justify-end gap-2 shrink-0">
               <span class="text-sm font-bold text-emerald-700">+${Number(h.pay_total).toLocaleString()} ฿</span>
@@ -1506,10 +1489,8 @@
         student_id: s.student_id,
         fullname: s.fullname,
         classroom: s.classroom,
-        pay_shirt: s.paid_shirt,
-        pay_banquet: s.paid_banquet,
-        pay_souvenir: s.paid_souvenir,
-        pay_club: s.paid_club,
+        pay_sportswear: s.paid_sportswear,
+        pay_graduation: s.paid_graduation,
         pay_total: s.total_paid,
         shirt_size: s.shirt_size,
         shirt_text: s.shirt_text,
@@ -1531,10 +1512,13 @@
 
       document.getElementById('rcp-tbody').innerHTML = ITEMS.map(item => `
         <tr>
-          <td class="py-2 px-3">${item.label}</td>
-          <td class="py-2 px-3 text-right">${item.price} ฿</td>
-          <td class="py-2 px-3 text-right font-semibold">${Number(rcp[`pay_${item.key}`] || 0)} ฿</td>
-          <td class="py-2 px-3 text-right">${Number(s[`paid_${item.key}`] || 0)} ฿</td>
+          <td class="py-2.5 px-3">
+            <div class="font-medium">${item.label}</div>
+            <div class="text-[11px] text-[#6B5E60]">${item.sub}</div>
+          </td>
+          <td class="py-2.5 px-3 text-right">${item.price} ฿</td>
+          <td class="py-2.5 px-3 text-right font-semibold">${Number(rcp[`pay_${item.key}`] || 0)} ฿</td>
+          <td class="py-2.5 px-3 text-right">${Number(s[`paid_${item.key}`] || 0)} ฿</td>
         </tr>`).join('');
 
       document.getElementById('rcp-this-total').textContent = `${Number(rcp.pay_total).toLocaleString()} ฿`;
@@ -1572,7 +1556,7 @@
       window.print();
     }
 
-    // ==================== ADMIN (TREASURER) - SERVER PASSWORD ====================
+    // ==================== ADMIN (TREASURER) ====================
     async function loginAdmin(e) {
       e.preventDefault();
       const pw = document.getElementById('admin-password-input').value;
@@ -1659,7 +1643,6 @@
           <div class="text-[11px] text-[#8C7E80] mt-0.5">ยอดค้างรับ ${(sum.expected_total - sum.collected_total).toLocaleString()} ฿</div>
         </div>`;
 
-      // Pending badge
       const pb = document.getElementById('pending-badge');
       if (sum.pending_verify_count > 0) {
         pb.textContent = sum.pending_verify_count;
@@ -1668,28 +1651,25 @@
         pb.classList.add('hidden');
       }
 
-      // Category bars
       const catData = [
-        { label: 'ค่าชุดกีฬา (270฿)', val: sum.sum_shirt, max: sum.total_students * 270 },
-        { label: 'ค่าโต๊ะจีน (200฿)', val: sum.sum_banquet, max: sum.total_students * 200 },
-        { label: 'ค่าของที่ระลึก (150฿)', val: sum.sum_souvenir, max: sum.total_students * 150 },
-        { label: 'ค่าบำรุงสโมสร (30฿)', val: sum.sum_club, max: sum.total_students * 30 }
+        { label: 'ชุดกีฬา (300฿)', sub: 'ชุดกีฬา 270 + บำรุงสโมสร 30', val: sum.sum_sportswear, max: sum.total_students * 300 },
+        { label: 'งานปัจฉิม (350฿)', sub: 'โต๊ะจีน 200 + ของที่ระลึก 150', val: sum.sum_graduation, max: sum.total_students * 350 }
       ];
       document.getElementById('admin-category-bars').innerHTML = catData.map(c => {
         const p = c.max > 0 ? Math.min(100, Math.round((c.val / c.max) * 100)) : 0;
         return `
           <div>
-            <div class="flex justify-between text-xs mb-1">
-              <span class="font-medium text-[#5C5052]">${c.label}</span>
-              <span class="font-semibold text-[#2D2627]">${c.val.toLocaleString()} / ${c.max.toLocaleString()} ฿ (${p}%)</span>
+            <div class="flex justify-between items-baseline text-xs mb-1">
+              <span class="font-semibold text-[#2D2627]">${c.label}</span>
+              <span class="font-semibold text-[#9F1239]">${c.val.toLocaleString()} / ${c.max.toLocaleString()} ฿ (${p}%)</span>
             </div>
-            <div class="w-full h-2 bg-[#F2E7E9] rounded-full overflow-hidden">
+            <div class="text-[11px] text-[#8C7E80] mb-1.5">${c.sub}</div>
+            <div class="w-full h-2.5 bg-[#F2E7E9] rounded-full overflow-hidden">
               <div class="h-full bg-[#9F1239]" style="width:${p}%"></div>
             </div>
           </div>`;
       }).join('');
 
-      // Size grid
       document.getElementById('admin-size-grid').innerHTML = SIZES.map(sz => {
         const sc = sum.size_counts[sz] || { ordered: 0, paid: 0 };
         return `
@@ -1700,7 +1680,6 @@
           </div>`;
       }).join('');
 
-      // Populate classroom filter
       const rooms = [...new Set(adminData.students.map(s => s.classroom).filter(Boolean))].sort();
       const rf = document.getElementById('admin-filter-room');
       const curRoom = rf.value;
@@ -1741,7 +1720,7 @@
 
       const tbody = document.getElementById('admin-students-tbody');
       if (!filtered.length) {
-        tbody.innerHTML = '<tr><td colspan="10" class="py-8 text-center text-[#8C7E80]">ไม่พบรายชื่อตามเงื่อนไขที่เลือก</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="8" class="py-8 text-center text-[#8C7E80]">ไม่พบรายชื่อตามเงื่อนไขที่เลือก</td></tr>';
         return;
       }
 
@@ -1753,10 +1732,8 @@
             <td class="py-2.5 px-3">${escapeHtml(s.fullname)}</td>
             <td class="py-2.5 px-3 text-[#6B5E60]">${escapeHtml(s.classroom || '-')}</td>
             <td class="py-2.5 px-3 text-[#5C5052]">${s.shirt_size ? `<strong>${escapeHtml(s.shirt_size)}</strong> · ${escapeHtml(s.shirt_text || '-')} #${escapeHtml(s.shirt_number || '-')}` : '-'}</td>
-            <td class="py-2.5 px-3 text-right">${s.paid_shirt}</td>
-            <td class="py-2.5 px-3 text-right">${s.paid_banquet}</td>
-            <td class="py-2.5 px-3 text-right">${s.paid_souvenir}</td>
-            <td class="py-2.5 px-3 text-right">${s.paid_club}</td>
+            <td class="py-2.5 px-3 text-right">${s.paid_sportswear}</td>
+            <td class="py-2.5 px-3 text-right">${s.paid_graduation}</td>
             <td class="py-2.5 px-3 text-right font-semibold text-[#9F1239]">${s.total_paid}</td>
             <td class="py-2.5 px-3 text-center"><span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${sCls}">${escapeHtml(s.status)}</span></td>
           </tr>`;
@@ -1776,6 +1753,11 @@
 
       tbody.innerHTML = rows.map(p => {
         const slip = safeHttpUrl(p.slip_url);
+        const selCls = p.verify_status === 'ยืนยันแล้ว'
+          ? 'bg-emerald-50 border-emerald-300 text-emerald-800'
+          : p.verify_status === 'มีปัญหา'
+            ? 'bg-rose-50 border-rose-300 text-rose-800'
+            : 'bg-amber-50 border-amber-300 text-amber-800';
         return `
           <tr class="hover:bg-[#FAF8F8]">
             <td class="py-2.5 px-3">
@@ -1786,7 +1768,10 @@
               <div class="font-medium">${escapeHtml(p.fullname)}</div>
               <div class="text-[11px] text-[#8C7E80]">${escapeHtml(p.student_id)} · ${escapeHtml(p.classroom)}</div>
             </td>
-            <td class="py-2.5 px-3 text-[#5C5052]">${escapeHtml(p.pay_type)}</td>
+            <td class="py-2.5 px-3">
+              <div class="text-[#2D2627] font-medium">${escapeHtml(p.pay_type)}</div>
+              <div class="text-[11px] text-[#8C7E80]">ชุดกีฬา ${p.pay_sportswear}฿ · งานปัจฉิม ${p.pay_graduation}฿</div>
+            </td>
             <td class="py-2.5 px-3 text-right font-bold text-[#2D2627]">${Number(p.pay_total).toLocaleString()} ฿</td>
             <td class="py-2.5 px-3">
               ${slip ? `<a href="${escapeHtml(slip)}" target="_blank" rel="noopener noreferrer" class="text-[#9F1239] underline font-medium">เปิดดูสลิป</a>` : '-'}
@@ -1794,7 +1779,7 @@
             <td class="py-2.5 px-3 text-[#6B5E60] max-w-[160px] truncate" title="${escapeHtml(p.note)}">${escapeHtml(p.note || '-')}</td>
             <td class="py-2.5 px-3 text-center">
               <select onchange="updateVerifyStatus('${escapeHtml(p.receipt_no)}', this.value)"
-                class="rounded-lg border border-[#DFD4D6] px-2 py-1 text-[11px] font-medium bg-white focus:outline-none focus:border-[#9F1239]">
+                class="rounded-lg border px-2 py-1 text-[11px] font-semibold focus:outline-none ${selCls}">
                 <option value="รอตรวจสอบ" ${p.verify_status === 'รอตรวจสอบ' ? 'selected' : ''}>รอตรวจสอบ</option>
                 <option value="ยืนยันแล้ว" ${p.verify_status === 'ยืนยันแล้ว' ? 'selected' : ''}>ยืนยันแล้ว</option>
                 <option value="มีปัญหา" ${p.verify_status === 'มีปัญหา' ? 'selected' : ''}>มีปัญหา</option>
@@ -1811,7 +1796,8 @@
         const res = await apiPost({ action: 'updateVerifyStatus', password: adminPassword, receipt_no: receiptNo, verify_status: newStatus });
         if (!res.success) {
           hideProgress();
-          if (res.unauthorized) logoutAdmin();
+          if (res.unauthorized) return logoutAdmin();
+          renderAdminPayments();
           return alert(res.message || 'อัปเดตไม่สำเร็จ');
         }
         await finishProgress('บันทึกสถานะแล้ว');
@@ -1821,11 +1807,12 @@
         renderAdminDashboard();
       } catch (err) {
         hideProgress();
+        renderAdminPayments();
         alert('เกิดข้อผิดพลาด: ' + err.message);
       }
     }
 
-    // ==================== CSV EXPORT (THAI UTF-8 BOM) ====================
+    // ==================== CSV EXPORT ====================
     function csvCell(v, forceText = false) {
       const s = String(v === null || v === undefined ? '' : v).replace(/"/g, '""');
       return forceText && s ? `="${s}"` : `"${s}"`;
@@ -1833,7 +1820,7 @@
 
     function exportAdminCSV() {
       if (!adminData) return;
-      const headers = ['เลขประจำตัว','ชื่อ-นามสกุล','ห้องเรียน','ไซส์ชุดกีฬา','สกรีนหลังเสื้อ','เบอร์เสื้อ/กางเกง','ค่าชุดกีฬา','ค่าโต๊ะจีน','ค่าของที่ระลึก','ค่าบำรุงสโมสร','รวมชำระ','คงเหลือ','สถานะ','อัปเดตล่าสุด'];
+      const headers = ['เลขประจำตัว','ชื่อ-นามสกุล','ห้องเรียน','ไซส์ชุดกีฬา','สกรีนหลังเสื้อ','เบอร์เสื้อ/กางเกง','ชุดกีฬา (270+30)','งานปัจฉิม (200+150)','รวมชำระ','คงเหลือ','สถานะ','อัปเดตล่าสุด'];
       const lines = [headers.map(h => csvCell(h)).join(',')];
 
       adminData.students.forEach(s => {
@@ -1844,7 +1831,7 @@
           csvCell(s.shirt_size),
           csvCell(s.shirt_text),
           csvCell(s.shirt_number, true),
-          s.paid_shirt, s.paid_banquet, s.paid_souvenir, s.paid_club,
+          s.paid_sportswear, s.paid_graduation,
           s.total_paid, s.remaining,
           csvCell(s.status),
           csvCell(s.updated_at)
@@ -1875,7 +1862,7 @@
         </div>`).join('');
 
       const list = adminData.students
-        .filter(s => s.shirt_size || s.paid_shirt > 0)
+        .filter(s => s.shirt_size || s.paid_sportswear > 0)
         .sort((a, b) => a.classroom.localeCompare(b.classroom, 'th') || a.student_id.localeCompare(b.student_id));
 
       document.getElementById('factory-tbody').innerHTML = list.length
@@ -1888,7 +1875,7 @@
             <td class="py-1.5 px-2 border border-[#DFD4D6] text-center font-bold">${escapeHtml(s.shirt_size || '-')}</td>
             <td class="py-1.5 px-2 border border-[#DFD4D6]">${escapeHtml(s.shirt_text || '-')}</td>
             <td class="py-1.5 px-2 border border-[#DFD4D6] text-center font-semibold">${escapeHtml(s.shirt_number || '-')}</td>
-            <td class="py-1.5 px-2 border border-[#DFD4D6] text-center">${s.paid_shirt >= 270 ? 'ครบ 270฿' : `ค้าง ${270 - s.paid_shirt}฿`}</td>
+            <td class="py-1.5 px-2 border border-[#DFD4D6] text-center">${s.paid_sportswear >= 300 ? 'ครบ 300฿' : `ค้าง ${300 - s.paid_sportswear}฿`}</td>
           </tr>`).join('')
         : '<tr><td colspan="8" class="py-6 text-center text-[#8C7E80]">ยังไม่มีรายการสั่งชุดกีฬา</td></tr>';
 
@@ -1901,7 +1888,7 @@
       m.classList.add('hidden'); m.classList.remove('flex');
     }
 
-    // ==================== SETTINGS MODAL (SERVER PASSWORD) ====================
+    // ==================== SETTINGS MODAL ====================
     function openSettingsModal() {
       const m = document.getElementById('settings-modal');
       m.classList.remove('hidden'); m.classList.add('flex');
