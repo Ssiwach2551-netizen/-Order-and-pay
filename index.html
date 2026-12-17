@@ -67,9 +67,9 @@
 
   <!-- ==================== HEADER ==================== -->
   <header class="no-print sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-[#EDE4E5]">
-    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="w-10 h-10 shrink-0 rounded-xl bg-[#9F1239] text-white flex items-center justify-center shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-3 min-w-0 flex-1">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-[#9F1239] text-white flex items-center justify-center shadow-sm">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
@@ -77,19 +77,26 @@
         </div>
         <div class="min-w-0">
           <h1 id="header-title" class="text-sm sm:text-base font-semibold text-[#2D2627] truncate">ระบบชำระเงินค่าชุดกีฬาและงานเลี้ยงวันปัจฉิมนิเทศ</h1>
-          <p class="text-[11px] sm:text-xs text-[#6B5E60] truncate">ชุดกีฬา 300฿ (ชุด 270 + สโมสร 30) · งานปัจฉิม 350฿ (โต๊ะจีน 200 + ของที่ระลึก 150) · รวม 650฿</p>
+          <p id="header-subtitle" class="text-[11px] sm:text-xs text-[#6B5E60] truncate">ชุดกีฬา 300฿ (ชุด 270 + สโมสร 30) · งานปัจฉิม 350฿ (โต๊ะจีน 200 + ของที่ระลึก 150) · รวม 650฿</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-1.5 shrink-0">
-        <div class="flex items-center bg-[#F4EFF0] p-1 rounded-xl border border-[#EDE4E5]">
-          <button id="nav-payment" onclick="switchView('payment')" class="px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-medium transition bg-white text-[#9F1239] shadow-sm">ชำระเงิน</button>
-          <button id="nav-admin" onclick="switchView('admin')" class="px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-medium transition text-[#6B5E60] hover:text-[#2D2627] flex items-center gap-1">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+      <!-- ป้ายแสดงเฉพาะตอนเข้าผ่านลิงก์ ?page=shirt -->
+      <div id="shirt-mode-pill" class="hidden shrink-0 px-3 py-1.5 rounded-xl bg-[#FFF1F2] border border-[#FBCFE8] text-[#9F1239] text-xs font-semibold whitespace-nowrap">
+        สั่งจองชุดกีฬา (ห้องอื่น)
+      </div>
+
+      <!-- แถบเมนูหลัก (ซ่อนอัตโนมัติเมื่อเปิดผ่านลิงก์ ?page=shirt) -->
+      <div id="header-nav-wrap" class="flex items-center gap-1.5 shrink-0 w-full sm:w-auto justify-between sm:justify-end">
+        <div class="flex items-center bg-[#F4EFF0] p-1 rounded-xl border border-[#EDE4E5] flex-1 sm:flex-initial justify-between">
+          <button id="nav-payment" onclick="switchView('payment')" class="flex-1 sm:flex-initial px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium transition bg-white text-[#9F1239] shadow-sm whitespace-nowrap">ชำระเงิน</button>
+          <button id="nav-shirt" onclick="switchView('shirt')" class="flex-1 sm:flex-initial px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium transition text-[#6B5E60] hover:text-[#2D2627] whitespace-nowrap">สั่งชุดกีฬา</button>
+          <button id="nav-admin" onclick="switchView('admin')" class="flex-1 sm:flex-initial px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium transition text-[#6B5E60] hover:text-[#2D2627] flex items-center justify-center gap-1 whitespace-nowrap">
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
             <span>เหรัญญิก</span>
           </button>
         </div>
-        <button onclick="openSettingsModal()" title="ตั้งค่าระบบ (ต้องใช้รหัสผ่าน)" class="p-2 rounded-xl border border-[#EDE4E5] bg-white hover:bg-[#FFF1F2] text-[#6B5E60] hover:text-[#9F1239] transition">
+        <button id="nav-settings-btn" onclick="openSettingsModal()" title="ตั้งค่าระบบ (ต้องใช้รหัสผ่าน)" class="p-2 rounded-xl border border-[#EDE4E5] bg-white hover:bg-[#FFF1F2] text-[#6B5E60] hover:text-[#9F1239] transition shrink-0">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -107,8 +114,8 @@
       <strong class="font-semibold">ยังไม่ได้ระบุ Web App URL:</strong> กรุณาเปิดไฟล์ <code>index.html</code> แล้วนำลิงก์ Web App จาก Google Apps Script มาใส่ในตัวแปร <code>GAS_URL</code> ก่อนเผยแพร่ใช้งานจริง
     </div>
 
-    <!-- ==================== VIEW 1: PAYMENT ==================== -->
-    <div id="view-payment" class="space-y-5">
+    <!-- ==================== VIEW 1 & 2: ORDER / PAYMENT CONTAINER ==================== -->
+    <div id="view-order" class="space-y-5">
 
       <!-- Live Countdown Timer -->
       <section id="countdown-section" class="card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-l-4 border-l-[#9F1239]">
@@ -144,11 +151,26 @@
         </div>
       </section>
 
-      <!-- Step 1: Search -->
-      <section class="card rounded-2xl p-5 sm:p-6">
-        <div class="flex items-center gap-2.5 mb-3.5">
-          <span class="w-6 h-6 rounded-full bg-[#9F1239] text-white text-xs font-semibold inline-flex items-center justify-center">1</span>
-          <h2 class="text-base font-semibold text-[#2D2627]">ค้นหารายชื่อจากเลขประจำตัวนักเรียน</h2>
+      <!-- Mode Banner for Shirt-Only Page -->
+      <section id="shirt-only-intro" class="hidden rounded-2xl border border-[#FBCFE8] bg-[#FFF1F2]/70 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#9F1239] text-white text-[11px] font-semibold mb-1.5">เฉพาะสั่งจองชุดกีฬา (ห้องอื่น)</div>
+          <h2 class="text-base font-semibold text-[#2D2627]">สั่งจองชุดกีฬา (เสื้อ + กางเกง) — <span id="shirt-only-price-badge">300</span> บาท</h2>
+          <p class="text-xs text-[#6B5E60] mt-0.5">หน้านี้สำหรับนักเรียนห้องอื่นที่ต้องการสั่งเฉพาะชุดกีฬา (ไม่รวมค่างานปัจฉิม) สามารถค้นหาชื่อเดิมหรือลงทะเบียนสั่งจองใหม่ได้ทันที</p>
+        </div>
+      </section>
+
+      <!-- Step 1: Search (and New Registration for Shirt-Only View) -->
+      <section class="card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-6 h-6 rounded-full bg-[#9F1239] text-white text-xs font-semibold inline-flex items-center justify-center">1</span>
+            <h2 id="step1-title" class="text-base font-semibold text-[#2D2627]">ค้นหารายชื่อจากเลขประจำตัวนักเรียน</h2>
+          </div>
+          <button id="toggle-register-btn" type="button" onclick="openNewShirtRegistration('')"
+            class="hidden px-3 py-1.5 rounded-xl border border-[#9F1239] text-[#9F1239] hover:bg-[#FFF1F2] text-xs font-semibold transition">
+            + ลงทะเบียนสั่งจองใหม่ (ห้องอื่น)
+          </button>
         </div>
 
         <form onsubmit="handleSearch(event)" class="flex flex-col sm:flex-row gap-2.5">
@@ -164,25 +186,68 @@
             ค้นหาข้อมูล
           </button>
         </form>
+
+        <!-- New Registration Panel (Shown ONLY in Shirt-Only View when user isn't in sheet yet) -->
+        <form id="shirt-register-box" onsubmit="startNewShirtOrder(event)" class="hidden rounded-2xl border border-[#FBCFE8] bg-[#FAF8F8] p-4 sm:p-5 space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-semibold text-[#9F1239]">ลงทะเบียนสั่งชุดกีฬาใหม่ (สำหรับห้องอื่น)</h3>
+              <p id="shirt-register-hint" class="text-xs text-[#6B5E60] mt-0.5">กรอกข้อมูลนักเรียนเพื่อดำเนินการเลือกไซส์และแจ้งชำระเงินค่าชุดกีฬา</p>
+            </div>
+            <button type="button" onclick="closeNewShirtRegistration()" class="text-xs text-[#6B5E60] hover:text-[#2D2627] underline">ปิด</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-[#5C5052] mb-1">เลขประจำตัวนักเรียน</label>
+              <input id="reg-student-id" type="text" inputmode="numeric" required placeholder="เช่น 12345"
+                class="w-full rounded-xl border border-[#DFD4D6] bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#9F1239]" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-[#5C5052] mb-1">ชื่อ-นามสกุล</label>
+              <input id="reg-fullname" type="text" required maxlength="100" placeholder="เช่น นายสมชาย ใจดี"
+                class="w-full rounded-xl border border-[#DFD4D6] bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#9F1239]" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-[#5C5052] mb-1">ห้องเรียน</label>
+              <input id="reg-classroom" type="text" required maxlength="40" placeholder="เช่น ม.6/2"
+                class="w-full rounded-xl border border-[#DFD4D6] bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#9F1239]" />
+            </div>
+          </div>
+          <div class="flex justify-end">
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#9F1239] hover:bg-[#881337] text-white text-xs sm:text-sm font-semibold transition">
+              ดำเนินการเลือกไซส์และชำระเงิน
+            </button>
+          </div>
+        </form>
       </section>
 
       <!-- Workspace -->
       <div id="workspace" class="hidden space-y-5">
 
-        <!-- Profile & Summary (2 Consolidated Cards) -->
+        <!-- Cross-mode Notice -->
+        <div id="cross-mode-notice" class="hidden rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900 flex flex-wrap items-center justify-between gap-2">
+          <span id="cross-mode-text"></span>
+          <button id="cross-mode-btn" type="button" class="px-3 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-medium text-xs transition"></button>
+        </div>
+
+        <!-- Profile & Summary -->
         <section class="card rounded-2xl p-5 sm:p-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#F2EAEB]">
             <div>
               <div class="flex items-center gap-2 flex-wrap">
                 <span id="st-id-badge" class="px-2.5 py-0.5 rounded-md bg-[#FFF1F2] text-[#9F1239] text-xs font-semibold border border-[#FBCFE8]"></span>
                 <span id="st-room-badge" class="px-2.5 py-0.5 rounded-md bg-[#F4EFF0] text-[#5C5052] text-xs font-medium"></span>
+                <span id="st-group-badge" class="px-2.5 py-0.5 rounded-md bg-[#F4EFF0] text-[#5C5052] text-xs font-medium"></span>
                 <span id="st-status-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold"></span>
               </div>
               <h3 id="st-fullname" class="text-xl font-semibold text-[#2D2627] mt-1.5"></h3>
             </div>
             <div class="bg-[#FAF8F8] border border-[#EDE4E5] rounded-xl px-4 py-3 sm:text-right min-w-[200px]">
               <div class="text-xs text-[#6B5E60]">ชำระสะสมแล้ว / ยอดเต็ม</div>
-              <div class="text-lg font-bold text-[#9F1239]"><span id="st-total-paid">0</span> <span class="text-xs font-normal text-[#6B5E60]">/ 650 บาท</span></div>
+              <div class="text-lg font-bold text-[#9F1239]">
+                <span id="st-total-paid">0</span>
+                <span class="text-xs font-normal text-[#6B5E60]">/ <span id="st-target-total">650</span> บาท</span>
+              </div>
               <div class="text-xs font-medium text-[#B45309] mt-0.5">คงเหลือชำระ: <span id="st-remaining">650</span> บาท</div>
             </div>
           </div>
@@ -194,7 +259,7 @@
         <section class="card rounded-2xl p-5 sm:p-6 space-y-5">
           <div class="flex items-center gap-2.5">
             <span class="w-6 h-6 rounded-full bg-[#9F1239] text-white text-xs font-semibold inline-flex items-center justify-center">2</span>
-            <h2 class="text-base font-semibold text-[#2D2627]">แบบชุดกีฬาและรายละเอียดการสั่งจอง (ชุดกีฬา 270 + บำรุงสโมสร 30 = 300 บาท)</h2>
+            <h2 id="step2-title" class="text-base font-semibold text-[#2D2627]">แบบชุดกีฬาและรายละเอียดการสั่งจอง</h2>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -286,7 +351,7 @@
             <div class="w-11 h-11 rounded-full bg-emerald-100 text-emerald-700 mx-auto flex items-center justify-center">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
             </div>
-            <h3 class="text-base font-semibold text-emerald-800">ชำระเงินครบทั้ง 2 รายการ (650 บาท) เรียบร้อยแล้ว</h3>
+            <h3 id="fully-paid-title" class="text-base font-semibold text-emerald-800">ชำระเงินครบเรียบร้อยแล้ว</h3>
             <p class="text-xs text-emerald-700">สามารถตรวจสอบประวัติและพิมพ์ใบเสร็จรับเงินได้จากส่วนด้านล่าง</p>
           </div>
 
@@ -296,7 +361,7 @@
           </div>
 
           <div id="payment-form-body" class="space-y-5">
-            <div class="grid grid-cols-3 gap-1.5 bg-[#F4EFF0] p-1 rounded-xl border border-[#EDE4E5]">
+            <div id="pay-mode-tabs" class="grid grid-cols-3 gap-1.5 bg-[#F4EFF0] p-1 rounded-xl border border-[#EDE4E5]">
               <button type="button" id="mode-all" onclick="setPayMode('all')" class="py-2 rounded-lg text-xs sm:text-sm font-medium transition">ชำระคงเหลือทั้งหมด</button>
               <button type="button" id="mode-select" onclick="setPayMode('select')" class="py-2 rounded-lg text-xs sm:text-sm font-medium transition">เลือกเฉพาะรายการ</button>
               <button type="button" id="mode-installment" onclick="setPayMode('installment')" class="py-2 rounded-lg text-xs sm:text-sm font-medium transition">ผ่อนชำระ</button>
@@ -308,7 +373,7 @@
                 <div class="text-[11px] text-amber-800">ระบบจะจัดสรรยอดลงรายการค้างชำระให้อัตโนมัติ หรือปรับแก้แยกทีละรายการด้านล่างได้</div>
               </div>
               <div class="flex gap-2">
-                <input id="installment-lump" type="number" min="1" step="1" placeholder="เช่น 200"
+                <input id="installment-lump" type="number" min="1" step="1" placeholder="เช่น 150"
                   class="w-28 rounded-lg border border-amber-300 bg-white px-3 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-400" />
                 <button type="button" onclick="autoAllocateInstallment()"
                   class="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition whitespace-nowrap">จัดสรรยอด</button>
@@ -391,13 +456,13 @@
         </section>
 
         <!-- Step 4: Payment History -->
-        <section class="card rounded-2xl p-5 sm:p-6">
+        <section id="history-section" class="card rounded-2xl p-5 sm:p-6">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
             <div class="flex items-center gap-2.5">
               <span class="w-6 h-6 rounded-full bg-[#9F1239] text-white text-xs font-semibold inline-flex items-center justify-center">4</span>
               <h2 class="text-base font-semibold text-[#2D2627]">ประวัติการชำระเงินและพิมพ์ใบรายการ</h2>
             </div>
-            <button type="button" onclick="openSummaryReceipt()"
+            <button id="summary-receipt-btn" type="button" onclick="openSummaryReceipt()"
               class="px-3.5 py-1.5 rounded-xl border border-[#DFD4D6] bg-white hover:bg-[#FAF8F8] text-xs font-medium text-[#2D2627] transition">
               พิมพ์ใบสรุปยอดรวม
             </button>
@@ -407,7 +472,7 @@
       </div>
     </div>
 
-    <!-- ==================== VIEW 2: ADMIN (TREASURER) ==================== -->
+    <!-- ==================== VIEW 3: ADMIN (TREASURER) ==================== -->
     <div id="view-admin" class="hidden space-y-5">
 
       <!-- Password Gate -->
@@ -439,9 +504,10 @@
         <section class="card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 class="text-base font-semibold text-[#2D2627]">แดชบอร์ดสรุปยอดสำหรับเหรัญญิก</h2>
-            <p class="text-xs text-[#6B5E60]">ข้อมูลล่าสุดจาก Google Sheets (อัปเดตเมื่อกดรีเฟรช)</p>
+            <p class="text-xs text-[#6B5E60]">ข้อมูลล่าสุดจาก Google Sheets (รวมทั้งกลุ่มเต็มโครงการและห้องอื่นที่สั่งชุดกีฬา)</p>
           </div>
           <div class="flex flex-wrap gap-2">
+            <button onclick="copyShirtOnlyLink()" class="px-3 py-2 rounded-xl border border-[#DFD4D6] bg-white hover:bg-[#FFF1F2] text-xs font-medium text-[#9F1239] transition">คัดลอกลิงก์สั่งเสื้อ (ห้องอื่น)</button>
             <button onclick="refreshAdminData()" class="px-3 py-2 rounded-xl border border-[#DFD4D6] bg-white hover:bg-[#FAF8F8] text-xs font-medium text-[#2D2627] transition">รีเฟรช</button>
             <button onclick="openFactoryReport()" class="px-3 py-2 rounded-xl bg-[#9F1239] hover:bg-[#881337] text-white text-xs font-medium transition">พิมพ์ใบสรุปสั่งผลิต</button>
             <button onclick="exportAdminCSV()" class="px-3 py-2 rounded-xl border border-[#9F1239] text-[#9F1239] hover:bg-[#FFF1F2] text-xs font-medium transition">ส่งออก CSV (Excel)</button>
@@ -457,14 +523,12 @@
               <h3 class="text-sm font-semibold text-[#2D2627] mb-3.5">ยอดจัดเก็บแยกตาม 2 หมวดหมู่</h3>
               <div id="admin-category-bars" class="space-y-4"></div>
             </div>
-            <p class="text-[11px] text-[#8C7E80] mt-4 pt-3 border-t border-[#F2EAEB]">
-              * ชุดกีฬา 300฿ (ชุด 270 + สโมสร 30) · งานปัจฉิม 350฿ (โต๊ะจีน 200 + ของที่ระลึก 150)
-            </p>
+            <p id="admin-group-counts" class="text-[11px] text-[#8C7E80] mt-4 pt-3 border-t border-[#F2EAEB]"></p>
           </section>
           <section class="card rounded-2xl p-5 lg:col-span-7">
-            <h3 class="text-sm font-semibold text-[#2D2627] mb-3.5">สรุปจำนวนไซส์ชุดกีฬาสำหรับสั่งโรงงาน</h3>
+            <h3 class="text-sm font-semibold text-[#2D2627] mb-3.5">สรุปจำนวนไซส์ชุดกีฬาสำหรับสั่งโรงงาน (รวมทุกห้อง)</h3>
             <div id="admin-size-grid" class="grid grid-cols-4 gap-2"></div>
-            <p class="text-[11px] text-[#8C7E80] mt-3">* ตัวเลขบน = จำนวนที่เลือกไซส์ไว้ทั้งหมด / ตัวเลขล่าง = ชำระค่าชุดกีฬาครบ 300 บาทแล้ว</p>
+            <p class="text-[11px] text-[#8C7E80] mt-3">* ตัวเลขบน = จำนวนที่เลือกไซส์ไว้ทั้งหมด / ตัวเลขล่าง = ชำระค่าชุดกีฬาครบตามยอดแล้ว</p>
           </section>
         </div>
 
@@ -480,6 +544,11 @@
             <div id="admin-student-filters" class="flex flex-wrap gap-2">
               <input id="admin-search" type="text" placeholder="ค้นหาชื่อ / รหัส..." oninput="renderAdminStudents()"
                 class="rounded-xl border border-[#DFD4D6] px-3 py-1.5 text-xs focus:outline-none focus:border-[#9F1239]" />
+              <select id="admin-filter-group" onchange="renderAdminStudents()" class="rounded-xl border border-[#DFD4D6] px-3 py-1.5 text-xs bg-white focus:outline-none focus:border-[#9F1239]">
+                <option value="">ทุกกลุ่ม</option>
+                <option value="เต็มโครงการ">เต็มโครงการ</option>
+                <option value="ชุดกีฬาเท่านั้น">ชุดกีฬาเท่านั้น (ห้องอื่น)</option>
+              </select>
               <select id="admin-filter-room" onchange="renderAdminStudents()" class="rounded-xl border border-[#DFD4D6] px-3 py-1.5 text-xs bg-white focus:outline-none focus:border-[#9F1239]">
                 <option value="">ทุกห้องเรียน</option>
               </select>
@@ -502,15 +571,15 @@
           </div>
 
           <div id="admin-students-wrap" class="overflow-x-auto">
-            <table class="w-full text-xs text-left border-collapse min-w-[680px]">
+            <table class="w-full text-xs text-left border-collapse min-w-[740px]">
               <thead>
                 <tr class="bg-[#FAF8F8] text-[#5C5052] border-y border-[#EDE4E5]">
                   <th class="py-2.5 px-3">รหัส</th>
                   <th class="py-2.5 px-3">ชื่อ-นามสกุล</th>
-                  <th class="py-2.5 px-3">ห้อง</th>
+                  <th class="py-2.5 px-3">ห้อง / กลุ่ม</th>
                   <th class="py-2.5 px-3">ไซส์ / สกรีน / เบอร์</th>
-                  <th class="py-2.5 px-3 text-right">ชุดกีฬา (300)</th>
-                  <th class="py-2.5 px-3 text-right">งานปัจฉิม (350)</th>
+                  <th class="py-2.5 px-3 text-right">ชุดกีฬา</th>
+                  <th class="py-2.5 px-3 text-right">งานปัจฉิม</th>
                   <th class="py-2.5 px-3 text-right">รวมชำระ</th>
                   <th class="py-2.5 px-3 text-center">สถานะ</th>
                 </tr>
@@ -597,7 +666,7 @@
           <tfoot>
             <tr class="bg-[#FFF1F2] font-bold text-[#881337]">
               <td class="py-2.5 px-3">รวมทั้งสิ้น</td>
-              <td class="py-2.5 px-3 text-right">650 ฿</td>
+              <td id="rcp-full-total" class="py-2.5 px-3 text-right">650 ฿</td>
               <td id="rcp-this-total" class="py-2.5 px-3 text-right">0 ฿</td>
               <td id="rcp-accum-total" class="py-2.5 px-3 text-right">0 ฿</td>
             </tr>
@@ -606,6 +675,7 @@
 
         <div class="mt-4 flex flex-col sm:flex-row justify-between gap-3 items-start sm:items-center text-xs bg-[#FAF8F8] p-3.5 rounded-xl border border-[#EDE4E5]">
           <div class="space-y-1">
+            <div>ประเภทกลุ่ม: <strong id="rcp-order-type">-</strong></div>
             <div>สถานะการชำระเงิน: <strong id="rcp-status" class="text-[#9F1239]">-</strong></div>
             <div>ยอดคงเหลือทั้งหมด: <strong id="rcp-remaining" class="text-[#B45309]">0 บาท</strong></div>
             <div id="rcp-slip-link-row" class="hidden">
@@ -638,7 +708,7 @@
           </div>
         </div>
 
-        <h3 class="text-xs font-semibold text-[#5C5052] mb-2">สรุปจำนวนรวมแยกตามไซส์</h3>
+        <h3 class="text-xs font-semibold text-[#5C5052] mb-2">สรุปจำนวนรวมแยกตามไซส์ (รวมทุกห้อง)</h3>
         <div id="factory-size-summary" class="grid grid-cols-4 sm:grid-cols-8 gap-2 mb-5"></div>
 
         <h3 class="text-xs font-semibold text-[#5C5052] mb-2">รายชื่อและข้อความสกรีน (เรียงตามห้องเรียน)</h3>
@@ -653,7 +723,7 @@
                 <th class="py-2 px-2 border border-[#DFD4D6]">ไซส์</th>
                 <th class="py-2 px-2 border border-[#DFD4D6] text-left">สกรีนหลังเสื้อ</th>
                 <th class="py-2 px-2 border border-[#DFD4D6]">เบอร์</th>
-                <th class="py-2 px-2 border border-[#DFD4D6]">สถานะชุดกีฬา (300฿)</th>
+                <th class="py-2 px-2 border border-[#DFD4D6]">สถานะชุดกีฬา</th>
               </tr>
             </thead>
             <tbody id="factory-tbody"></tbody>
@@ -709,6 +779,22 @@
               class="w-full rounded-xl border border-[#DFD4D6] px-3.5 py-2 text-sm focus:outline-none focus:border-[#9F1239]" />
           </div>
         </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-[#5C5052] mb-1">ราคาชุดกีฬาสำหรับห้องอื่น (บาท)</label>
+            <input id="cfg-shirt-only-price" type="number" min="1" max="10000" required placeholder="300"
+              class="w-full rounded-xl border border-[#DFD4D6] px-3.5 py-2 text-sm focus:outline-none focus:border-[#9F1239]" />
+            <p class="text-[10px] text-[#8C7E80] mt-1">เช่น 300฿ (รวมสโมสร) หรือ 270฿ (เฉพาะชุด)</p>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-[#5C5052] mb-1">ลิงก์ตรงสำหรับส่งให้ห้องอื่น</label>
+            <button type="button" onclick="copyShirtOnlyLink()"
+              class="w-full py-2 px-3 rounded-xl border border-[#9F1239] text-[#9F1239] hover:bg-[#FFF1F2] text-xs font-semibold transition">
+              คัดลอกลิงก์หน้าสั่งชุดกีฬา
+            </button>
+            <p class="text-[10px] text-[#8C7E80] mt-1">เปิดแล้วแสดงเฉพาะหน้าสั่งชุดกีฬา</p>
+          </div>
+        </div>
         <div>
           <label class="block text-xs font-medium text-[#5C5052] mb-1">กำหนดวันและเวลาปิดรับชำระเงิน</label>
           <input id="cfg-deadline" type="datetime-local"
@@ -755,12 +841,8 @@
     // ==================== ตั้งค่าจุดเดียวก่อนขึ้น GitHub Pages ====================
     const GAS_URL = 'https://script.google.com/macros/s/AKfycbweMDxxRG3CtMu2pCUf3DHlYCLqMYhCi7tfldidx_8kbzxOzfnXouppHyxBGNbDVfGS/exec'; // นำ Web App URL (ลงท้าย /exec) จาก Apps Script มาวางที่นี่
 
-    // รวมยอดเป็น 2 รายการหลัก (รวม 650 บาท)
-    const ITEMS = [
-      { key: 'sportswear', label: 'ชุดกีฬา',   sub: 'ชุดกีฬา 270 + บำรุงสโมสร 30',  price: 300 },
-      { key: 'graduation', label: 'งานปัจฉิม', sub: 'โต๊ะจีน 200 + ของที่ระลึก 150', price: 350 }
-    ];
-    const TOTAL_PRICE = 650;
+    const ORDER_TYPE_FULL  = 'เต็มโครงการ';
+    const ORDER_TYPE_SHIRT = 'ชุดกีฬาเท่านั้น';
     const SIZES = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL'];
     const THAI_MONTHS = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
 
@@ -770,8 +852,12 @@
       payment_deadline: '',
       design_image_url: '',
       event_title: 'ระบบชำระเงินค่าชุดกีฬาและงานเลี้ยงวันปัจฉิมนิเทศ',
-      enforce_deadline: 'false'
+      enforce_deadline: 'false',
+      shirt_only_price: '300'
     };
+
+    let isLockedShirtMode = false; // true เมื่อเข้าผ่านลิงก์ ?page=shirt หรือ #shirt
+    let currentView = 'payment';   // 'payment' | 'shirt' | 'admin'
     let currentStudent = null;
     let currentHistory = [];
     let selectedSize = '';
@@ -793,6 +879,17 @@
         document.body.classList.remove('printing-receipt', 'printing-factory');
       });
 
+      // ตรวจสอบลิงก์ตรง ?page=shirt หรือ #shirt สำหรับห้องอื่น
+      const urlPage = new URLSearchParams(window.location.search).get('page');
+      isLockedShirtMode = (urlPage === 'shirt' || window.location.hash === '#shirt');
+
+      if (isLockedShirtMode) {
+        applyLockedShirtModeUI();
+        switchView('shirt');
+      } else {
+        switchView('payment');
+      }
+
       if (!isGasConfigured()) {
         document.getElementById('gas-unconfigured-banner').classList.remove('hidden');
         document.getElementById('cd-deadline-text').textContent = 'รอเชื่อมต่อฐานข้อมูล (กรุณาใส่ GAS_URL)';
@@ -801,8 +898,34 @@
       loadPublicConfig();
     });
 
+    function applyLockedShirtModeUI() {
+      // ซ่อนแถบเมนูชำระเงิน เหรัญญิก และปุ่มตั้งค่าทั้งหมด แสดงเฉพาะหน้าสั่งชุดกีฬา
+      document.getElementById('header-nav-wrap').classList.add('hidden');
+      document.getElementById('shirt-mode-pill').classList.remove('hidden');
+      document.getElementById('header-title').textContent = 'ระบบสั่งจองชุดกีฬา (สำหรับห้องอื่น)';
+      document.title = 'ระบบสั่งจองชุดกีฬา (สำหรับห้องอื่น)';
+    }
+
     function isGasConfigured() {
       return GAS_URL && GAS_URL.startsWith('https://script.google.com/');
+    }
+
+    function getShirtOnlyPrice() {
+      const n = Math.round(Number(publicConfig.shirt_only_price));
+      return (n && n > 0) ? n : 300;
+    }
+
+    function getActiveItemsForStudent(st) {
+      const shirtOnly = currentView === 'shirt' || (st && st.order_type === ORDER_TYPE_SHIRT);
+      const spPrice = st ? (Number(st.sportswear_target) || (shirtOnly ? getShirtOnlyPrice() : 300)) : (shirtOnly ? getShirtOnlyPrice() : 300);
+      const spSub = (spPrice === 300) ? 'ชุดกีฬา 270 + บำรุงสโมสร 30' : 'ชุดกีฬา (เสื้อ + กางเกง)';
+      if (shirtOnly) {
+        return [{ key: 'sportswear', label: 'ชุดกีฬา', sub: spSub, price: spPrice }];
+      }
+      return [
+        { key: 'sportswear', label: 'ชุดกีฬา',   sub: spSub, price: spPrice },
+        { key: 'graduation', label: 'งานปัจฉิม', sub: 'โต๊ะจีน 200 + ของที่ระลึก 150', price: 350 }
+      ];
     }
 
     function togglePassword(inputId, show) {
@@ -835,6 +958,15 @@
         `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}`;
     }
 
+    function copyShirtOnlyLink() {
+      const link = `${window.location.origin}${window.location.pathname}?page=shirt`;
+      navigator.clipboard.writeText(link).then(() => {
+        alert('คัดลอกลิงก์หน้าสั่งชุดกีฬา (ห้องอื่น) เรียบร้อยแล้ว:\n' + link);
+      }).catch(() => {
+        prompt('คัดลอกลิงก์ด้านล่างเพื่อส่งให้ห้องอื่น:', link);
+      });
+    }
+
     // ==================== API HELPER ====================
     async function apiGet(queryParams) {
       if (!isGasConfigured()) throw new Error('ยังไม่ได้ตั้งค่า GAS_URL ในไฟล์ index.html');
@@ -865,9 +997,16 @@
 
     function applyPublicConfig(cfg) {
       publicConfig = { ...publicConfig, ...cfg };
-      document.getElementById('header-title').textContent = publicConfig.event_title;
+      if (isLockedShirtMode) {
+        document.getElementById('header-title').textContent = 'ระบบสั่งจองชุดกีฬา (สำหรับห้องอื่น)';
+        document.title = `สั่งจองชุดกีฬา — ${publicConfig.event_title}`;
+      } else {
+        document.getElementById('header-title').textContent = publicConfig.event_title;
+        document.title = publicConfig.event_title;
+      }
       document.getElementById('rcp-event-title').textContent = publicConfig.event_title;
-      document.title = publicConfig.event_title;
+      document.getElementById('shirt-only-price-badge').textContent = getShirtOnlyPrice().toLocaleString();
+      updateHeaderSubtitle();
 
       const dUrl = safeHttpUrl(publicConfig.design_image_url);
       const dImg = document.getElementById('design-img');
@@ -885,9 +1024,23 @@
       }
 
       startCountdown(publicConfig.payment_deadline);
-      if (currentStudent && currentStudent.remaining > 0) {
-        updatePaymentAvailability();
-        recalculateTotalAndQR();
+      if (currentStudent) {
+        if (currentStudent.is_new) {
+          const p = getShirtOnlyPrice();
+          currentStudent.sportswear_target = p;
+          currentStudent.target_total = p;
+          currentStudent.remaining = p;
+        }
+        renderWorkspace(false);
+      }
+    }
+
+    function updateHeaderSubtitle() {
+      const subEl = document.getElementById('header-subtitle');
+      if (currentView === 'shirt') {
+        subEl.textContent = `สั่งจองชุดกีฬาสำหรับห้องอื่น (เสื้อ + กางเกง) ราคา ${getShirtOnlyPrice().toLocaleString()} บาท`;
+      } else {
+        subEl.textContent = 'ชุดกีฬา 300฿ (ชุด 270 + สโมสร 30) · งานปัจฉิม 350฿ (โต๊ะจีน 200 + ของที่ระลึก 150) · รวม 650฿';
       }
     }
 
@@ -952,10 +1105,24 @@
       countdownInterval = setInterval(tick, 1000);
     }
 
+    function getViewRemaining(st) {
+      if (!st) return 0;
+      if (currentView === 'shirt') {
+        const spTarget = Number(st.sportswear_target) || getShirtOnlyPrice();
+        return Math.max(0, spTarget - (Number(st.paid_sportswear) || 0));
+      }
+      return Math.max(0, Number(st.remaining) || 0);
+    }
+
     function updatePaymentAvailability() {
       if (!currentStudent) return;
-      const paidFull = currentStudent.remaining <= 0;
+      const viewRem = getViewRemaining(currentStudent);
+      const paidFull = viewRem <= 0;
       const blocked = !paidFull && isDeadlineExpired && publicConfig.enforce_deadline === 'true';
+
+      document.getElementById('fully-paid-title').textContent = currentView === 'shirt' || currentStudent.order_type === ORDER_TYPE_SHIRT
+        ? `ชำระค่าชุดกีฬา (${(currentStudent.sportswear_target || getShirtOnlyPrice()).toLocaleString()} บาท) ครบเรียบร้อยแล้ว`
+        : 'ชำระเงินครบทั้ง 2 รายการ (650 บาท) เรียบร้อยแล้ว';
 
       document.getElementById('fully-paid-banner').classList.toggle('hidden', !paidFull);
       document.getElementById('deadline-expired-banner').classList.toggle('hidden', !blocked);
@@ -1011,16 +1178,45 @@
 
     // ==================== NAVIGATION ====================
     function switchView(view) {
-      document.getElementById('view-payment').classList.toggle('hidden', view !== 'payment');
+      // ล็อกให้อยู่เฉพาะหน้าสั่งชุดกีฬาเมื่อเปิดผ่าน ?page=shirt
+      if (isLockedShirtMode) view = 'shirt';
+      currentView = view;
+      const isOrder = (view === 'payment' || view === 'shirt');
+
+      document.getElementById('view-order').classList.toggle('hidden', !isOrder);
       document.getElementById('view-admin').classList.toggle('hidden', view !== 'admin');
 
-      document.getElementById('nav-payment').className = view === 'payment'
-        ? 'px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-medium transition bg-white text-[#9F1239] shadow-sm'
-        : 'px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-medium transition text-[#6B5E60] hover:text-[#2D2627]';
+      const activeCls = 'flex-1 sm:flex-initial px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium transition bg-white text-[#9F1239] shadow-sm whitespace-nowrap';
+      const idleCls   = 'flex-1 sm:flex-initial px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium transition text-[#6B5E60] hover:text-[#2D2627] whitespace-nowrap';
 
-      document.getElementById('nav-admin').className = view === 'admin'
-        ? 'px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-medium transition bg-white text-[#9F1239] shadow-sm flex items-center gap-1'
-        : 'px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-medium transition text-[#6B5E60] hover:text-[#2D2627] flex items-center gap-1';
+      document.getElementById('nav-payment').className = view === 'payment' ? activeCls : idleCls;
+      document.getElementById('nav-shirt').className   = view === 'shirt'   ? activeCls : idleCls;
+      document.getElementById('nav-admin').className   = (view === 'admin' ? activeCls : idleCls) + ' flex items-center justify-center gap-1';
+
+      updateHeaderSubtitle();
+
+      if (isOrder) {
+        const isShirt = (view === 'shirt');
+        document.getElementById('shirt-only-intro').classList.toggle('hidden', !isShirt);
+        document.getElementById('toggle-register-btn').classList.toggle('hidden', !isShirt);
+        document.getElementById('step1-title').textContent = isShirt
+          ? 'ค้นหาเลขประจำตัวนักเรียน หรือลงทะเบียนสั่งชุดกีฬาใหม่'
+          : 'ค้นหารายชื่อจากเลขประจำตัวนักเรียน';
+        document.getElementById('shirt-only-price-badge').textContent = getShirtOnlyPrice().toLocaleString();
+
+        if (!isShirt) {
+          closeNewShirtRegistration();
+          if (currentStudent && currentStudent.is_new) {
+            currentStudent = null;
+            currentHistory = [];
+            document.getElementById('workspace').classList.add('hidden');
+          }
+        }
+
+        if (currentStudent) {
+          renderWorkspace(false);
+        }
+      }
 
       if (view === 'admin') {
         if (adminPassword && !adminData) {
@@ -1035,6 +1231,52 @@
       }
     }
 
+    // ==================== SHIRT-ONLY REGISTRATION ====================
+    function openNewShirtRegistration(prefillId, hintText) {
+      const box = document.getElementById('shirt-register-box');
+      box.classList.remove('hidden');
+      document.getElementById('reg-student-id').value = prefillId || '';
+      document.getElementById('shirt-register-hint').textContent = hintText || 'กรอกข้อมูลนักเรียนเพื่อดำเนินการเลือกไซส์และแจ้งชำระเงินค่าชุดกีฬา';
+      if (prefillId) document.getElementById('reg-fullname').focus();
+      else document.getElementById('reg-student-id').focus();
+    }
+
+    function closeNewShirtRegistration() {
+      document.getElementById('shirt-register-box').classList.add('hidden');
+    }
+
+    function startNewShirtOrder(e) {
+      e.preventDefault();
+      const sid = document.getElementById('reg-student-id').value.trim();
+      const fname = document.getElementById('reg-fullname').value.trim();
+      const room = document.getElementById('reg-classroom').value.trim();
+      if (!sid || !fname || !room) return alert('กรุณากรอกข้อมูลให้ครบถ้วน');
+
+      const price = getShirtOnlyPrice();
+      currentStudent = {
+        is_new: true,
+        student_id: sid,
+        fullname: fname,
+        classroom: room,
+        shirt_size: '',
+        shirt_text: '',
+        shirt_number: '',
+        paid_sportswear: 0,
+        paid_graduation: 0,
+        total_paid: 0,
+        sportswear_target: price,
+        graduation_target: 0,
+        target_total: price,
+        remaining: price,
+        status: 'ยังไม่ชำระ',
+        updated_at: '',
+        order_type: ORDER_TYPE_SHIRT
+      };
+      currentHistory = [];
+      closeNewShirtRegistration();
+      renderWorkspace(true);
+    }
+
     // ==================== STUDENT SEARCH ====================
     async function handleSearch(e) {
       e.preventDefault();
@@ -1046,38 +1288,83 @@
         const data = await apiGet({ action: 'search', student_id: studentId });
         if (!data.success) {
           hideProgress();
+          if (data.config) applyPublicConfig(data.config);
+          if (currentView === 'shirt' && data.not_found) {
+            document.getElementById('workspace').classList.add('hidden');
+            openNewShirtRegistration(
+              studentId,
+              `ยังไม่พบเลขประจำตัว ${studentId} ในระบบ — กรอกชื่อ-นามสกุลและห้องเรียนเพื่อลงทะเบียนสั่งชุดกีฬาได้เลย`
+            );
+            return;
+          }
           return alert(data.message || 'ไม่พบข้อมูลนักเรียน');
         }
         await finishProgress('พบข้อมูลนักเรียนแล้ว');
+        closeNewShirtRegistration();
         if (data.config) applyPublicConfig(data.config);
         currentStudent = data.student;
         currentHistory = data.history || [];
-        renderWorkspace();
+
+        if (currentView === 'payment' && currentStudent.order_type === ORDER_TYPE_SHIRT) {
+          switchView('shirt');
+          return;
+        }
+        renderWorkspace(true);
       } catch (err) {
         hideProgress();
         alert('ไม่สามารถเชื่อมต่อระบบได้: ' + err.message);
       }
     }
 
-    function renderWorkspace() {
+    function renderWorkspace(shouldScroll = true) {
       const s = currentStudent;
+      const items = getActiveItemsForStudent(s);
+      const isShirtView = (currentView === 'shirt' || s.order_type === ORDER_TYPE_SHIRT);
+
       document.getElementById('workspace').classList.remove('hidden');
       document.getElementById('st-id-badge').textContent = `รหัส ${s.student_id}`;
       document.getElementById('st-room-badge').textContent = s.classroom || '-';
+      document.getElementById('st-group-badge').textContent = s.is_new ? 'ลงทะเบียนใหม่ (ชุดกีฬาเท่านั้น)' : s.order_type;
       document.getElementById('st-fullname').textContent = s.fullname;
-      document.getElementById('st-total-paid').textContent = s.total_paid.toLocaleString();
-      document.getElementById('st-remaining').textContent = s.remaining.toLocaleString();
 
+      const viewPaid = (currentView === 'shirt') ? (Number(s.paid_sportswear) || 0) : (Number(s.total_paid) || 0);
+      const viewTarget = (currentView === 'shirt') ? (Number(s.sportswear_target) || getShirtOnlyPrice()) : (Number(s.target_total) || 650);
+      const viewRem = Math.max(0, viewTarget - viewPaid);
+
+      document.getElementById('st-total-paid').textContent = viewPaid.toLocaleString();
+      document.getElementById('st-target-total').textContent = viewTarget.toLocaleString();
+      document.getElementById('st-remaining').textContent = viewRem.toLocaleString();
+
+      // แจ้งเตือนหากนักเรียนกลุ่มเต็มโครงการเปิดดูในหน้าสั่งชุดกีฬา
+      const notice = document.getElementById('cross-mode-notice');
+      const noticeBtn = document.getElementById('cross-mode-btn');
+      if (currentView === 'shirt' && s.order_type === ORDER_TYPE_FULL) {
+        notice.classList.remove('hidden');
+        if (isLockedShirtMode) {
+          document.getElementById('cross-mode-text').textContent = 'พบรายชื่อในกลุ่ม "เต็มโครงการ" — หน้านี้รับชำระเฉพาะรายการชุดกีฬา (300฿) หากต้องการชำระค่างานปัจฉิมด้วย กรุณาเข้าผ่านลิงก์หลักของโครงการ';
+          noticeBtn.classList.add('hidden');
+        } else {
+          document.getElementById('cross-mode-text').textContent = 'พบรายชื่อในกลุ่ม "เต็มโครงการ" — หน้านี้จะแสดงเฉพาะรายการชุดกีฬา (300฿) หากต้องการชำระค่างานปัจฉิมด้วย สามารถสลับไปหน้าชำระเงินได้';
+          noticeBtn.classList.remove('hidden');
+          noticeBtn.textContent = 'ไปหน้าชำระเงินเต็มโครงการ';
+          noticeBtn.onclick = () => switchView('payment');
+        }
+      } else {
+        notice.classList.add('hidden');
+      }
+
+      const viewStatus = viewRem <= 0 ? 'ชำระครบแล้ว' : (viewPaid > 0 ? 'ผ่อนชำระ' : 'ยังไม่ชำระ');
       const badge = document.getElementById('st-status-badge');
-      badge.textContent = s.status;
-      badge.className = s.remaining <= 0
+      badge.textContent = viewStatus;
+      badge.className = viewRem <= 0
         ? 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800'
-        : s.total_paid > 0
+        : viewPaid > 0
           ? 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800'
           : 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-[#9F1239]';
 
-      // 2 Consolidated Status Cards
-      document.getElementById('status-cards').innerHTML = ITEMS.map(item => {
+      const cardsWrap = document.getElementById('status-cards');
+      cardsWrap.className = items.length === 1 ? 'grid grid-cols-1 gap-3.5 mt-4' : 'grid grid-cols-1 sm:grid-cols-2 gap-3.5 mt-4';
+      cardsWrap.innerHTML = items.map(item => {
         const paid = Number(s[`paid_${item.key}`]) || 0;
         const rem = Math.max(0, item.price - paid);
         const pct = Math.min(100, Math.round((paid / item.price) * 100));
@@ -1100,21 +1387,39 @@
           </div>`;
       }).join('');
 
+      const spTarget = Number(s.sportswear_target) || (isShirtView ? getShirtOnlyPrice() : 300);
+      document.getElementById('step2-title').textContent = spTarget === 300
+        ? 'แบบชุดกีฬาและรายละเอียดการสั่งจอง (ชุดกีฬา 270 + บำรุงสโมสร 30 = 300 บาท)'
+        : `แบบชุดกีฬาและรายละเอียดการสั่งจอง (เสื้อ + กางเกง ${spTarget.toLocaleString()} บาท)`;
+
       selectedSize = s.shirt_size || '';
       document.getElementById('shirt-text').value = s.shirt_text || '';
       document.getElementById('shirt-number').value = s.shirt_number || '';
       renderSizeButtons();
       updateSportswearPreview();
 
+      const selectBtn = document.getElementById('mode-select');
+      const modeTabs = document.getElementById('pay-mode-tabs');
+      if (items.length === 1) {
+        selectBtn.classList.add('hidden');
+        modeTabs.className = 'grid grid-cols-2 gap-1.5 bg-[#F4EFF0] p-1 rounded-xl border border-[#EDE4E5]';
+      } else {
+        selectBtn.classList.remove('hidden');
+        modeTabs.className = 'grid grid-cols-3 gap-1.5 bg-[#F4EFF0] p-1 rounded-xl border border-[#EDE4E5]';
+      }
+
       updatePaymentAvailability();
-      if (s.remaining > 0) {
+      if (viewRem > 0) {
         setPayMode('all');
         setDefaultDateTime();
         clearSlip();
       }
 
+      document.getElementById('summary-receipt-btn').classList.toggle('hidden', Boolean(s.is_new));
       renderHistory();
-      document.getElementById('workspace').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (shouldScroll) {
+        document.getElementById('workspace').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     }
 
     // ==================== SPORTSWEAR PREVIEW ====================
@@ -1164,20 +1469,28 @@
 
     // ==================== PAYMENT MODES & PROMPTPAY QR ====================
     function setPayMode(mode) {
+      const items = getActiveItemsForStudent(currentStudent);
+      if (items.length === 1 && mode === 'select') mode = 'all';
       payMode = mode;
+
       ['all', 'select', 'installment'].forEach(m => {
-        document.getElementById(`mode-${m}`).className = m === mode
+        const el = document.getElementById(`mode-${m}`);
+        const hidden = el.classList.contains('hidden') ? ' hidden' : '';
+        el.className = (m === mode
           ? 'py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-[#9F1239] shadow-sm transition'
-          : 'py-2 rounded-lg text-xs sm:text-sm font-medium text-[#6B5E60] hover:text-[#2D2627] transition';
+          : 'py-2 rounded-lg text-xs sm:text-sm font-medium text-[#6B5E60] hover:text-[#2D2627] transition') + hidden;
       });
-      document.getElementById('installment-helper').classList.toggle('hidden', mode !== 'installment');
+
+      document.getElementById('installment-helper').classList.toggle('hidden', !(mode === 'installment' && items.length > 1));
       renderPaymentItems();
       recalculateTotalAndQR();
     }
 
     function renderPaymentItems() {
       const s = currentStudent;
-      document.getElementById('payment-items-list').innerHTML = ITEMS.map(item => {
+      const items = getActiveItemsForStudent(s);
+
+      document.getElementById('payment-items-list').innerHTML = items.map(item => {
         const paid = Number(s[`paid_${item.key}`]) || 0;
         const rem = Math.max(0, item.price - paid);
         const disabled = rem === 0;
@@ -1212,7 +1525,7 @@
           <div class="flex items-center justify-between gap-3 p-4 rounded-xl border ${disabled ? 'bg-[#FAF8F8] border-[#EDE4E5] opacity-60' : 'bg-white border-[#EDE4E5]'}">
             <div>
               <div class="text-sm font-semibold text-[#2D2627]">${item.label} <span class="text-xs font-normal text-[#6B5E60]">(${item.sub})</span></div>
-              <div class="text-xs text-[#6B5E60] mt-0.5">คงเหลือสูงสุด ${rem} บาท</div>
+              <div class="text-xs text-[#6B5E60] mt-0.5">กรอกยอดผ่อนชำระงวดนี้ (คงเหลือสูงสุด ${rem} บาท)</div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
               <input type="number" id="pay-num-${item.key}" min="0" max="${rem}" step="1" value="" placeholder="0" ${disabled ? 'disabled' : ''}
@@ -1237,8 +1550,9 @@
     function autoAllocateInstallment() {
       let lump = parseInt(document.getElementById('installment-lump').value, 10) || 0;
       if (lump <= 0 || !currentStudent) return;
-      lump = Math.min(lump, currentStudent.remaining);
-      ITEMS.forEach(item => {
+      const items = getActiveItemsForStudent(currentStudent);
+      lump = Math.min(lump, getViewRemaining(currentStudent));
+      items.forEach(item => {
         const rem = Math.max(0, item.price - (Number(currentStudent[`paid_${item.key}`]) || 0));
         const alloc = Math.min(lump, rem);
         const el = document.getElementById(`pay-num-${item.key}`);
@@ -1251,7 +1565,8 @@
     function getPayBreakdown() {
       const bd = { sportswear: 0, graduation: 0, total: 0 };
       if (!currentStudent) return bd;
-      ITEMS.forEach(item => {
+      const items = getActiveItemsForStudent(currentStudent);
+      items.forEach(item => {
         const rem = Math.max(0, item.price - (Number(currentStudent[`paid_${item.key}`]) || 0));
         let amt = 0;
         if (payMode === 'all') amt = rem;
@@ -1415,13 +1730,21 @@
       const payDt = document.getElementById('payment-datetime').value;
       if (!payDt) return alert('กรุณาระบุวันและเวลาที่โอนเงิน');
 
-      const payTypeMap = { all: 'ชำระทั้งหมด', select: 'เลือกเฉพาะรายการ', installment: 'ผ่อนชำระ' };
+      const isShirtOrder = (currentView === 'shirt' || currentStudent.order_type === ORDER_TYPE_SHIRT);
+      const payTypeMap = isShirtOrder
+        ? { all: 'สั่งชุดกีฬา - ชำระเต็ม', select: 'สั่งชุดกีฬา', installment: 'สั่งชุดกีฬา - ผ่อนชำระ' }
+        : { all: 'ชำระทั้งหมด', select: 'เลือกเฉพาะรายการ', installment: 'ผ่อนชำระ' };
+
       const payload = {
         action: 'submitPayment',
+        order_mode: isShirtOrder ? 'shirt_only' : 'full',
+        is_new_registration: Boolean(currentStudent.is_new),
         student_id: currentStudent.student_id,
+        fullname: currentStudent.fullname,
+        classroom: currentStudent.classroom,
         pay_type: payTypeMap[payMode],
         pay_sportswear: bd.sportswear,
-        pay_graduation: bd.graduation,
+        pay_graduation: isShirtOrder ? 0 : bd.graduation,
         shirt_size: selectedSize,
         shirt_text: document.getElementById('shirt-text').value.trim().toUpperCase(),
         shirt_number: document.getElementById('shirt-number').value.trim(),
@@ -1442,7 +1765,7 @@
         currentStudent = data.student;
         currentHistory = [data.receipt, ...currentHistory];
         document.getElementById('payment-note').value = '';
-        renderWorkspace();
+        renderWorkspace(false);
         openReceiptModal(data.receipt);
       } catch (err) {
         hideProgress();
@@ -1457,10 +1780,14 @@
         el.innerHTML = '<div class="text-center py-6 text-xs text-[#8C7E80]">ยังไม่มีประวัติการชำระเงิน</div>';
         return;
       }
+      const isShirtOnly = (currentStudent && currentStudent.order_type === ORDER_TYPE_SHIRT);
       el.innerHTML = currentHistory.map((h, i) => {
         const vStatus = h.verify_status || 'รอตรวจสอบ';
         const vCls = vStatus === 'ยืนยันแล้ว' ? 'bg-emerald-100 text-emerald-800' : vStatus === 'มีปัญหา' ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800';
         const slip = safeHttpUrl(h.slip_url);
+        const detailTxt = isShirtOnly
+          ? `โอนเมื่อ ${escapeHtml(h.payment_datetime)} · ชุดกีฬา ${h.pay_sportswear}฿`
+          : `โอนเมื่อ ${escapeHtml(h.payment_datetime)} · ชุดกีฬา ${h.pay_sportswear}฿ · งานปัจฉิม ${h.pay_graduation}฿`;
         return `
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl border border-[#EDE4E5] bg-[#FAF8F8]">
             <div class="space-y-1">
@@ -1469,7 +1796,7 @@
                 <span class="px-2 py-0.5 rounded-md bg-white border border-[#EDE4E5] text-[11px] text-[#5C5052]">${escapeHtml(h.pay_type)}</span>
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${vCls}">${escapeHtml(vStatus)}</span>
               </div>
-              <div class="text-xs text-[#6B5E60]">โอนเมื่อ ${escapeHtml(h.payment_datetime)} · ชุดกีฬา ${h.pay_sportswear}฿ · งานปัจฉิม ${h.pay_graduation}฿</div>
+              <div class="text-xs text-[#6B5E60]">${detailTxt}</div>
             </div>
             <div class="flex items-center justify-between sm:justify-end gap-2 shrink-0">
               <span class="text-sm font-bold text-emerald-700">+${Number(h.pay_total).toLocaleString()} ฿</span>
@@ -1482,6 +1809,7 @@
 
     function openSummaryReceipt() {
       const s = currentStudent;
+      if (!s || s.is_new) return;
       openReceiptModal({
         receipt_no: `SUM-${s.student_id}`,
         timestamp: new Date().toLocaleString('th-TH'),
@@ -1501,6 +1829,15 @@
 
     function openReceiptModal(rcp) {
       const s = currentStudent;
+      const isShirtOnly = (s.order_type === ORDER_TYPE_SHIRT);
+      const spTarget = Number(s.sportswear_target) || (isShirtOnly ? getShirtOnlyPrice() : 300);
+      const receiptItems = isShirtOnly
+        ? [{ key: 'sportswear', label: 'ชุดกีฬา', sub: spTarget === 300 ? 'ชุดกีฬา 270 + บำรุงสโมสร 30' : 'ชุดกีฬา (เสื้อ + กางเกง)', price: spTarget }]
+        : [
+            { key: 'sportswear', label: 'ชุดกีฬา',   sub: 'ชุดกีฬา 270 + บำรุงสโมสร 30',  price: 300 },
+            { key: 'graduation', label: 'งานปัจฉิม', sub: 'โต๊ะจีน 200 + ของที่ระลึก 150', price: 350 }
+          ];
+
       document.getElementById('rcp-no').textContent = rcp.receipt_no;
       document.getElementById('rcp-date').textContent = `ออกเอกสาร: ${rcp.timestamp}`;
       document.getElementById('rcp-name').textContent = rcp.fullname;
@@ -1510,7 +1847,7 @@
       document.getElementById('rcp-shirt-info').textContent =
         `ไซส์ ${rcp.shirt_size || '-'} · สกรีนหลัง: ${rcp.shirt_text || '-'} · เบอร์: ${rcp.shirt_number || '-'}`;
 
-      document.getElementById('rcp-tbody').innerHTML = ITEMS.map(item => `
+      document.getElementById('rcp-tbody').innerHTML = receiptItems.map(item => `
         <tr>
           <td class="py-2.5 px-3">
             <div class="font-medium">${item.label}</div>
@@ -1521,8 +1858,10 @@
           <td class="py-2.5 px-3 text-right">${Number(s[`paid_${item.key}`] || 0)} ฿</td>
         </tr>`).join('');
 
+      document.getElementById('rcp-full-total').textContent = `${Number(s.target_total || (isShirtOnly ? spTarget : 650)).toLocaleString()} ฿`;
       document.getElementById('rcp-this-total').textContent = `${Number(rcp.pay_total).toLocaleString()} ฿`;
       document.getElementById('rcp-accum-total').textContent = `${Number(s.total_paid).toLocaleString()} ฿`;
+      document.getElementById('rcp-order-type').textContent = s.order_type;
       document.getElementById('rcp-status').textContent = s.status;
       document.getElementById('rcp-remaining').textContent = `${Number(s.remaining).toLocaleString()} บาท`;
 
@@ -1652,8 +1991,8 @@
       }
 
       const catData = [
-        { label: 'ชุดกีฬา (300฿)', sub: 'ชุดกีฬา 270 + บำรุงสโมสร 30', val: sum.sum_sportswear, max: sum.total_students * 300 },
-        { label: 'งานปัจฉิม (350฿)', sub: 'โต๊ะจีน 200 + ของที่ระลึก 150', val: sum.sum_graduation, max: sum.total_students * 350 }
+        { label: 'ชุดกีฬา (รวมทุกห้อง)', sub: 'กลุ่มเต็มโครงการ 300฿ + ห้องอื่น ' + getShirtOnlyPrice() + '฿', val: sum.sum_sportswear, max: sum.expected_sportswear },
+        { label: 'งานปัจฉิม (เฉพาะกลุ่มเต็มโครงการ)', sub: 'โต๊ะจีน 200 + ของที่ระลึก 150 (350฿)', val: sum.sum_graduation, max: sum.expected_graduation }
       ];
       document.getElementById('admin-category-bars').innerHTML = catData.map(c => {
         const p = c.max > 0 ? Math.min(100, Math.round((c.val / c.max) * 100)) : 0;
@@ -1669,6 +2008,9 @@
             </div>
           </div>`;
       }).join('');
+
+      document.getElementById('admin-group-counts').textContent =
+        `จำนวนทั้งหมด ${sum.total_students} คน: เต็มโครงการ ${sum.full_project_count} คน · สั่งชุดกีฬาเท่านั้น (ห้องอื่น) ${sum.shirt_only_count} คน`;
 
       document.getElementById('admin-size-grid').innerHTML = SIZES.map(sz => {
         const sc = sum.size_counts[sz] || { ordered: 0, paid: 0 };
@@ -1708,10 +2050,12 @@
     function renderAdminStudents() {
       if (!adminData) return;
       const q = document.getElementById('admin-search').value.trim().toLowerCase();
+      const group = document.getElementById('admin-filter-group').value;
       const room = document.getElementById('admin-filter-room').value;
       const status = document.getElementById('admin-filter-status').value;
 
       const filtered = adminData.students.filter(s => {
+        if (group && s.order_type !== group) return false;
         if (room && s.classroom !== room) return false;
         if (status && s.status !== status) return false;
         if (q && !(`${s.student_id} ${s.fullname}`.toLowerCase().includes(q))) return false;
@@ -1725,15 +2069,19 @@
       }
 
       tbody.innerHTML = filtered.map(s => {
+        const isShirtOnly = (s.order_type === ORDER_TYPE_SHIRT);
         const sCls = s.status === 'ชำระครบแล้ว' ? 'bg-emerald-100 text-emerald-800' : s.status === 'ผ่อนชำระ' ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-[#9F1239]';
         return `
           <tr class="hover:bg-[#FAF8F8]">
             <td class="py-2.5 px-3 font-medium text-[#2D2627]">${escapeHtml(s.student_id)}</td>
             <td class="py-2.5 px-3">${escapeHtml(s.fullname)}</td>
-            <td class="py-2.5 px-3 text-[#6B5E60]">${escapeHtml(s.classroom || '-')}</td>
+            <td class="py-2.5 px-3">
+              <div class="text-[#2D2627]">${escapeHtml(s.classroom || '-')}</div>
+              <span class="inline-block mt-0.5 px-1.5 py-0.5 rounded text-[10px] font-medium ${isShirtOnly ? 'bg-[#FFF1F2] text-[#9F1239]' : 'bg-[#F4EFF0] text-[#6B5E60]'}">${escapeHtml(s.order_type)}</span>
+            </td>
             <td class="py-2.5 px-3 text-[#5C5052]">${s.shirt_size ? `<strong>${escapeHtml(s.shirt_size)}</strong> · ${escapeHtml(s.shirt_text || '-')} #${escapeHtml(s.shirt_number || '-')}` : '-'}</td>
-            <td class="py-2.5 px-3 text-right">${s.paid_sportswear}</td>
-            <td class="py-2.5 px-3 text-right">${s.paid_graduation}</td>
+            <td class="py-2.5 px-3 text-right">${s.paid_sportswear} <span class="text-[10px] text-[#8C7E80]">/${s.sportswear_target}</span></td>
+            <td class="py-2.5 px-3 text-right text-[#6B5E60]">${isShirtOnly ? '-' : `${s.paid_graduation} <span class="text-[10px] text-[#8C7E80]">/350</span>`}</td>
             <td class="py-2.5 px-3 text-right font-semibold text-[#9F1239]">${s.total_paid}</td>
             <td class="py-2.5 px-3 text-center"><span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${sCls}">${escapeHtml(s.status)}</span></td>
           </tr>`;
@@ -1820,7 +2168,7 @@
 
     function exportAdminCSV() {
       if (!adminData) return;
-      const headers = ['เลขประจำตัว','ชื่อ-นามสกุล','ห้องเรียน','ไซส์ชุดกีฬา','สกรีนหลังเสื้อ','เบอร์เสื้อ/กางเกง','ชุดกีฬา (270+30)','งานปัจฉิม (200+150)','รวมชำระ','คงเหลือ','สถานะ','อัปเดตล่าสุด'];
+      const headers = ['เลขประจำตัว','ชื่อ-นามสกุล','ห้องเรียน','ประเภทกลุ่ม','ไซส์ชุดกีฬา','สกรีนหลังเสื้อ','เบอร์เสื้อ/กางเกง','ชุดกีฬา','งานปัจฉิม','รวมชำระ','ยอดเป้าหมาย','คงเหลือ','สถานะ','อัปเดตล่าสุด'];
       const lines = [headers.map(h => csvCell(h)).join(',')];
 
       adminData.students.forEach(s => {
@@ -1828,11 +2176,13 @@
           csvCell(s.student_id, true),
           csvCell(s.fullname),
           csvCell(s.classroom),
+          csvCell(s.order_type),
           csvCell(s.shirt_size),
           csvCell(s.shirt_text),
           csvCell(s.shirt_number, true),
-          s.paid_sportswear, s.paid_graduation,
-          s.total_paid, s.remaining,
+          s.paid_sportswear,
+          s.order_type === ORDER_TYPE_SHIRT ? 0 : s.paid_graduation,
+          s.total_paid, s.target_total, s.remaining,
           csvCell(s.status),
           csvCell(s.updated_at)
         ].join(','));
@@ -1875,7 +2225,7 @@
             <td class="py-1.5 px-2 border border-[#DFD4D6] text-center font-bold">${escapeHtml(s.shirt_size || '-')}</td>
             <td class="py-1.5 px-2 border border-[#DFD4D6]">${escapeHtml(s.shirt_text || '-')}</td>
             <td class="py-1.5 px-2 border border-[#DFD4D6] text-center font-semibold">${escapeHtml(s.shirt_number || '-')}</td>
-            <td class="py-1.5 px-2 border border-[#DFD4D6] text-center">${s.paid_sportswear >= 300 ? 'ครบ 300฿' : `ค้าง ${300 - s.paid_sportswear}฿`}</td>
+            <td class="py-1.5 px-2 border border-[#DFD4D6] text-center">${s.paid_sportswear >= s.sportswear_target ? `ครบ ${s.sportswear_target}฿` : `ค้าง ${s.sportswear_target - s.paid_sportswear}฿`}</td>
           </tr>`).join('')
         : '<tr><td colspan="8" class="py-6 text-center text-[#8C7E80]">ยังไม่มีรายการสั่งชุดกีฬา</td></tr>';
 
@@ -1890,6 +2240,7 @@
 
     // ==================== SETTINGS MODAL ====================
     function openSettingsModal() {
+      if (isLockedShirtMode) return;
       const m = document.getElementById('settings-modal');
       m.classList.remove('hidden'); m.classList.add('flex');
       document.getElementById('settings-login-error').classList.add('hidden');
@@ -1943,6 +2294,7 @@
       document.getElementById('cfg-event-title').value = cfg.event_title || '';
       document.getElementById('cfg-promptpay').value = cfg.promptpay_id || '';
       document.getElementById('cfg-account-name').value = cfg.account_name || '';
+      document.getElementById('cfg-shirt-only-price').value = cfg.shirt_only_price || '300';
       document.getElementById('cfg-deadline').value = cfg.payment_deadline || '';
       document.getElementById('cfg-enforce-deadline').checked = cfg.enforce_deadline === 'true';
       document.getElementById('cfg-design-url').value = cfg.design_image_url || '';
@@ -1989,6 +2341,7 @@
         event_title: document.getElementById('cfg-event-title').value.trim(),
         promptpay_id: document.getElementById('cfg-promptpay').value.trim(),
         account_name: document.getElementById('cfg-account-name').value.trim(),
+        shirt_only_price: document.getElementById('cfg-shirt-only-price').value.trim(),
         payment_deadline: document.getElementById('cfg-deadline').value,
         enforce_deadline: document.getElementById('cfg-enforce-deadline').checked,
         design_image_url: document.getElementById('cfg-design-url').value.trim()
