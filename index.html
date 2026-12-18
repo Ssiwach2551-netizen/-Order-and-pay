@@ -276,9 +276,13 @@
             <div class="lg:col-span-2">
               <label class="block text-xs font-medium text-[#5C5052] mb-1.5">เบอร์เสื้อ/กางเกง</label>
               <input id="shirt-number" type="text" maxlength="3" inputmode="numeric" placeholder="09" oninput="updateSportswearPreview()"
-                class="w-full rounded-xl border border-[#DFD4D6] px-3.5 py-2.5 text-sm text-center font-semibold focus:outline-none focus:ring-2 focus:ring-[#9F1239]/25 focus:border-[#9F1239]" />
+                class="w-full rounded-xl border border-[#DFD4D6] px-3.5 py-2.5 text-sm text-center font-semibold focus:outline-none focus:ring-2 focus:ring-[#9F1239]/25 focus:border-[#9F1239] transition" />
+              <p id="shirt-number-status" class="hidden text-[11px] mt-1 font-medium leading-snug"></p>
             </div>
           </div>
+
+          <!-- แสดงรายการเบอร์ที่ถูกจองแล้ว (ทุกห้องรวมกัน) -->
+          <div id="taken-numbers-panel" class="rounded-xl border border-[#EDE4E5] bg-[#FAF8F8] p-3 text-xs text-[#6B5E60]"></div>
         </section>
 
         <!-- Step 3: Payment & QR -->
@@ -385,8 +389,8 @@
                     class="w-full rounded-xl border border-[#DFD4D6] px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#9F1239]/25 focus:border-[#9F1239]" />
                 </div>
 
-                <button type="button" onclick="submitPayment()"
-                  class="w-full py-3.5 rounded-xl bg-[#9F1239] hover:bg-[#881337] text-white text-sm font-semibold shadow-sm transition active:scale-[0.99]">
+                <button id="payment-submit-btn" type="button" onclick="submitPayment()"
+                  class="w-full py-3.5 rounded-xl bg-[#9F1239] hover:bg-[#881337] text-white text-sm font-semibold shadow-sm transition active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-[#9F1239]">
                   ยืนยันการแจ้งชำระเงิน
                 </button>
               </div>
@@ -481,7 +485,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
             <div>
               <label class="block text-xs font-medium text-[#5C5052] mb-1.5">เลขประจำตัวนักเรียน <span class="text-[#9F1239]">*</span></label>
-              <input id="so-student-id" type="text" inputmode="numeric" required placeholder="เช่น 12345"
+              <input id="so-student-id" type="text" inputmode="numeric" required placeholder="เช่น 12345" oninput="handleSoStudentIdInput()"
                 class="w-full rounded-xl border border-[#DFD4D6] bg-[#FAF8F8] focus:bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#9F1239]/25 focus:border-[#9F1239]" />
             </div>
             <div>
@@ -574,13 +578,17 @@
             <div class="lg:col-span-2">
               <label class="block text-xs font-medium text-[#5C5052] mb-1.5">เบอร์เสื้อ/กางเกง</label>
               <input id="so-shirt-number" type="text" maxlength="3" inputmode="numeric" placeholder="09" oninput="updateShirtOnlyPreview()"
-                class="w-full rounded-xl border border-[#DFD4D6] px-3.5 py-2.5 text-sm text-center font-semibold focus:outline-none focus:ring-2 focus:ring-[#9F1239]/25 focus:border-[#9F1239]" />
+                class="w-full rounded-xl border border-[#DFD4D6] px-3.5 py-2.5 text-sm text-center font-semibold focus:outline-none focus:ring-2 focus:ring-[#9F1239]/25 focus:border-[#9F1239] transition" />
+              <p id="so-shirt-number-status" class="hidden text-[11px] mt-1 font-medium leading-snug"></p>
             </div>
           </div>
 
+          <!-- แสดงรายการเบอร์ที่ถูกจองแล้ว (ทุกห้องรวมกัน) -->
+          <div id="so-taken-numbers-panel" class="rounded-xl border border-[#EDE4E5] bg-[#FAF8F8] p-3 text-xs text-[#6B5E60]"></div>
+
           <div class="pt-2">
-            <button type="submit"
-              class="w-full py-3.5 rounded-xl bg-[#9F1239] hover:bg-[#881337] text-white text-sm font-semibold shadow-sm transition active:scale-[0.99]">
+            <button id="so-submit-btn" type="submit"
+              class="w-full py-3.5 rounded-xl bg-[#9F1239] hover:bg-[#881337] text-white text-sm font-semibold shadow-sm transition active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-[#9F1239]">
               ยืนยันการสั่งจองชุดกีฬา
             </button>
           </div>
@@ -686,6 +694,9 @@
               </select>
             </div>
           </div>
+
+          <!-- แจ้งเตือนหากมีเบอร์ซ้ำค้างอยู่ในฐานข้อมูล -->
+          <div id="admin-duplicate-alert" class="hidden rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-800"></div>
 
           <div id="admin-students-wrap" class="overflow-x-auto">
             <table class="w-full text-xs text-left border-collapse min-w-[740px]">
@@ -914,7 +925,7 @@
         <div>
           <label class="block text-xs font-medium text-[#5C5052] mb-1">รูปภาพแบบชุดกีฬาที่ออกแบบไว้ (ลิงก์ตรง)</label>
           <div class="flex gap-2">
-            <input id="cfg-design-url" type="url" placeholder="https://i.ibb.co/.../jersey.png" oninput="previewSettingsDesign()"
+            <input id="cfg-design-url" type="url" placeholder="https://lh3.googleusercontent.com/d/..." oninput="previewSettingsDesign()"
               class="flex-1 rounded-xl border border-[#DFD4D6] px-3 py-2 text-xs focus:outline-none focus:border-[#9F1239]" />
             <label class="px-3 py-2 rounded-xl border border-[#9F1239] text-[#9F1239] hover:bg-[#FFF1F2] text-xs font-medium cursor-pointer whitespace-nowrap transition">
               อัปโหลดรูป
@@ -969,6 +980,10 @@
     let isLockedShirtMode = false;
     let currentView = 'payment'; // 'payment' | 'shirt' | 'admin'
 
+    // State สำหรับล็อกเบอร์เสื้อไม่ให้ซ้ำกันทั้งระบบ
+    let takenShirtNumbers = new Set();
+    let takenNumbersState = 'loading'; // 'loading' | 'loaded' | 'unavailable' | 'error'
+
     // State สำหรับหน้าชำระเงินเต็มโครงการ
     let currentStudent = null;
     let currentHistory = [];
@@ -980,6 +995,8 @@
     // State สำหรับหน้าสั่งชุดกีฬาอย่างเดียว (ห้องอื่น)
     let soSelectedSize = '';
     let soLastSaved = null;
+    let soOriginalStudentId = '';
+    let soOriginalNumber = '';
 
     let countdownInterval = null;
     let isDeadlineExpired = false;
@@ -992,6 +1009,7 @@
       initProgressCircle();
       renderSizeButtons();
       renderShirtOnlySizeButtons();
+      renderTakenNumberBoxes();
       setDefaultDateTime();
       window.addEventListener('afterprint', () => {
         document.body.classList.remove('printing-receipt', 'printing-factory');
@@ -1013,6 +1031,7 @@
         return;
       }
       loadPublicConfig();
+      loadTakenShirtNumbers();
     });
 
     function applyLockedShirtModeUI() {
@@ -1065,6 +1084,210 @@
       });
     }
 
+    // ==================== SHIRT NUMBER LOCK HELPERS ====================
+    // จัดรูปแบบเบอร์: "07" กับ "7" นับเป็นเบอร์เดียวกัน, ส่วน "0" กับ "00" แยกกัน
+    function normalizeShirtNum(raw) {
+      const s = String(raw === null || raw === undefined ? '' : raw).replace(/[^0-9]/g, '');
+      if (!s) return '';
+      if (/^0+$/.test(s)) return s;
+      return String(parseInt(s, 10));
+    }
+
+    function compareShirtNums(a, b) {
+      const na = parseInt(a, 10);
+      const nb = parseInt(b, 10);
+      if (na !== nb) return na - nb;
+      return a.length - b.length;
+    }
+
+    function getOwnShirtOnlyNumber() {
+      const curId = (document.getElementById('so-student-id')?.value || '').trim();
+      return (soOriginalStudentId && curId === soOriginalStudentId) ? soOriginalNumber : '';
+    }
+
+    function isShirtNumberTaken(raw, ownOriginalRaw = '') {
+      const norm = normalizeShirtNum(raw);
+      if (!norm) return false;
+      const ownNorm = normalizeShirtNum(ownOriginalRaw);
+      if (ownNorm && norm === ownNorm) return false;
+      return takenShirtNumbers.has(norm);
+    }
+
+    function applyTakenShirtNumbers(list) {
+      takenShirtNumbers = new Set((list || []).map(normalizeShirtNum).filter(Boolean));
+      takenNumbersState = 'loaded';
+      renderTakenNumberBoxes();
+      validatePaymentShirtNumber();
+      validateShirtOnlyNumber();
+    }
+
+    async function loadTakenShirtNumbers() {
+      if (!isGasConfigured()) return;
+      takenNumbersState = 'loading';
+      renderTakenNumberBoxes();
+      try {
+        const data = await apiGet({ action: 'getTakenNumbers' });
+        if (data && data.success && Array.isArray(data.taken_numbers)) {
+          applyTakenShirtNumbers(data.taken_numbers);
+        } else {
+          takenNumbersState = 'unavailable';
+          renderTakenNumberBoxes();
+          validatePaymentShirtNumber();
+          validateShirtOnlyNumber();
+        }
+      } catch (err) {
+        takenNumbersState = 'error';
+        renderTakenNumberBoxes();
+        validatePaymentShirtNumber();
+        validateShirtOnlyNumber();
+      }
+    }
+
+    function renderSingleTakenBox(panelId, ownOriginalRaw) {
+      const el = document.getElementById(panelId);
+      if (!el) return;
+
+      const header = `
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <span class="font-semibold text-[#5C5052]">เบอร์เสื้อที่ถูกจองแล้ว (${takenShirtNumbers.size} เบอร์) · ห้ามซ้ำกับผู้อื่น</span>
+          <button type="button" onclick="loadTakenShirtNumbers()" class="text-[11px] text-[#9F1239] hover:underline font-medium shrink-0">รีเฟรชเบอร์</button>
+        </div>`;
+
+      if (takenNumbersState === 'loading') {
+        el.innerHTML = `${header}<p class="text-[11px] text-[#8C7E80]">กำลังโหลดรายการเบอร์ที่ใช้แล้ว...</p>`;
+        return;
+      }
+      if (takenNumbersState === 'unavailable') {
+        el.innerHTML = `${header}<p class="text-[11px] text-amber-800">ยังไม่พบคำสั่ง <code>getTakenNumbers</code> ในไฟล์ <code>รหัส.gs</code> (กรุณาเพิ่มโค้ดฝั่งเซิร์ฟเวอร์และ Deploy เวอร์ชันใหม่)</p>`;
+        return;
+      }
+      if (takenNumbersState === 'error') {
+        el.innerHTML = `${header}<p class="text-[11px] text-amber-800">ไม่สามารถโหลดรายการเบอร์ได้ชั่วคราว กรุณากด “รีเฟรชเบอร์” อีกครั้ง</p>`;
+        return;
+      }
+
+      const sorted = Array.from(takenShirtNumbers).sort(compareShirtNums);
+      if (!sorted.length) {
+        el.innerHTML = `${header}<p class="text-[11px] text-emerald-700">ยังไม่มีผู้จองเบอร์ — สามารถเลือกเบอร์ที่ต้องการได้ทันที</p>`;
+        return;
+      }
+
+      const ownNorm = normalizeShirtNum(ownOriginalRaw);
+      const chips = sorted.map(n => {
+        if (ownNorm && n === ownNorm) {
+          return `<span class="px-2 py-0.5 rounded-md bg-emerald-100 border border-emerald-300 text-emerald-800 text-[11px] font-semibold">${escapeHtml(ownOriginalRaw)} (ของคุณ)</span>`;
+        }
+        return `<span class="px-2 py-0.5 rounded-md bg-[#FFF1F2] border border-[#FBCFE8] text-[#9F1239] text-[11px] font-semibold">${escapeHtml(n)}</span>`;
+      }).join('');
+
+      el.innerHTML = `${header}<div class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto pt-0.5">${chips}</div>`;
+    }
+
+    function renderTakenNumberBoxes() {
+      const ownPay = currentStudent ? String(currentStudent.shirt_number || '').trim() : '';
+      renderSingleTakenBox('taken-numbers-panel', ownPay);
+      renderSingleTakenBox('so-taken-numbers-panel', getOwnShirtOnlyNumber());
+    }
+
+    function validateShirtNumberField({ inputId, statusId, btnId, ownOriginalRaw, isShirtOnly }) {
+      const input = document.getElementById(inputId);
+      const status = document.getElementById(statusId);
+      const btn = document.getElementById(btnId);
+      if (!input || !status) return true;
+
+      const raw = input.value.trim();
+      const norm = normalizeShirtNum(raw);
+      const ownNorm = normalizeShirtNum(ownOriginalRaw);
+
+      const baseInput = 'w-full rounded-xl border px-3.5 py-2.5 text-sm text-center font-semibold focus:outline-none focus:ring-2 transition ';
+      const normalCls = baseInput + 'border-[#DFD4D6] focus:ring-[#9F1239]/25 focus:border-[#9F1239]';
+      const okCls     = baseInput + 'border-emerald-400 bg-emerald-50/40 focus:ring-emerald-300/40 focus:border-emerald-500';
+      const errCls    = baseInput + 'border-rose-500 bg-rose-50/50 text-rose-700 focus:ring-rose-300/40 focus:border-rose-500';
+
+      if (!raw || !norm) {
+        input.className = normalCls;
+        status.classList.add('hidden');
+        status.textContent = '';
+        if (btn) btn.disabled = false;
+        return true;
+      }
+
+      if (ownNorm && norm === ownNorm) {
+        input.className = okCls;
+        status.className = 'text-[11px] mt-1 font-medium leading-snug text-emerald-700';
+        status.textContent = `✓ เบอร์เดิมของคุณ (${raw})`;
+        if (btn) btn.disabled = false;
+        return true;
+      }
+
+      if (takenShirtNumbers.has(norm)) {
+        const dupNote = (raw !== norm) ? ` (ซ้ำกับเบอร์ ${norm})` : '';
+        const tip = (isShirtOnly && !ownNorm) ? ' · หากเป็นเบอร์เดิม ให้กด “ดึงข้อมูลเดิม” ด้านบน' : '';
+        input.className = errCls;
+        status.className = 'text-[11px] mt-1 font-medium leading-snug text-rose-700';
+        status.textContent = `✕ เบอร์ ${raw}${dupNote} มีผู้เลือกไปแล้ว กรุณาเลือกเบอร์อื่น${tip}`;
+        if (btn) btn.disabled = true;
+        return false;
+      }
+
+      if (takenNumbersState === 'loaded') {
+        input.className = okCls;
+        status.className = 'text-[11px] mt-1 font-medium leading-snug text-emerald-700';
+        status.textContent = `✓ เบอร์ ${raw} ใช้งานได้`;
+      } else if (takenNumbersState === 'loading') {
+        input.className = normalCls;
+        status.className = 'text-[11px] mt-1 font-medium leading-snug text-[#6B5E60]';
+        status.textContent = `กำลังตรวจเบอร์ ${raw}...`;
+      } else {
+        input.className = normalCls;
+        status.className = 'text-[11px] mt-1 font-medium leading-snug text-amber-700';
+        status.textContent = 'จะตรวจซ้ำอีกครั้งตอนกดยืนยัน';
+      }
+      if (btn) btn.disabled = false;
+      return true;
+    }
+
+    function validatePaymentShirtNumber() {
+      if (!currentStudent) return true;
+      return validateShirtNumberField({
+        inputId: 'shirt-number',
+        statusId: 'shirt-number-status',
+        btnId: 'payment-submit-btn',
+        ownOriginalRaw: String(currentStudent.shirt_number || '').trim(),
+        isShirtOnly: false
+      });
+    }
+
+    function validateShirtOnlyNumber() {
+      return validateShirtNumberField({
+        inputId: 'so-shirt-number',
+        statusId: 'so-shirt-number-status',
+        btnId: 'so-submit-btn',
+        ownOriginalRaw: getOwnShirtOnlyNumber(),
+        isShirtOnly: true
+      });
+    }
+
+    function handleSoStudentIdInput() {
+      validateShirtOnlyNumber();
+      renderSingleTakenBox('so-taken-numbers-panel', getOwnShirtOnlyNumber());
+    }
+
+    function getDuplicateNumberMap(students) {
+      const map = new Map();
+      (students || []).forEach(s => {
+        const n = normalizeShirtNum(s.shirt_number);
+        if (!n) return;
+        if (!map.has(n)) map.set(n, []);
+        map.get(n).push(s);
+      });
+      const dupes = new Map();
+      map.forEach((list, num) => {
+        if (list.length > 1) dupes.set(num, list);
+      });
+      return dupes;
+    }
+
     // ==================== API HELPER ====================
     async function apiGet(queryParams) {
       if (!isGasConfigured()) throw new Error('ยังไม่ได้ตั้งค่า GAS_URL ในไฟล์ index.html');
@@ -1088,6 +1311,7 @@
       try {
         const data = await apiGet({ action: 'getPublicConfig' });
         if (data.success && data.config) applyPublicConfig(data.config);
+        if (Array.isArray(data.taken_numbers)) applyTakenShirtNumbers(data.taken_numbers);
       } catch (err) {
         document.getElementById('cd-deadline-text').textContent = 'ไม่สามารถโหลดกำหนดการได้';
       }
@@ -1286,6 +1510,12 @@
 
       updateHeaderSubtitle();
 
+      if (view === 'payment' || view === 'shirt') {
+        renderTakenNumberBoxes();
+        if (view === 'payment') validatePaymentShirtNumber();
+        else validateShirtOnlyNumber();
+      }
+
       if (view === 'admin') {
         if (adminPassword && !adminData) {
           refreshAdminData();
@@ -1329,6 +1559,7 @@
       document.getElementById('so-svg-shirt-num').textContent = displayNum;
       document.getElementById('so-svg-short-num').textContent = displayNum;
       document.getElementById('so-svg-size-badge').textContent = `SIZE ${soSelectedSize || '-'}`;
+      validateShirtOnlyNumber();
     }
 
     async function handleShirtLookup(e) {
@@ -1341,9 +1572,16 @@
       showProgress('กำลังค้นหาข้อมูลเดิม...', `ตรวจสอบเลขประจำตัว ${sid}`);
       try {
         const data = await apiGet({ action: 'search', student_id: sid });
+        if (Array.isArray(data.taken_numbers)) applyTakenShirtNumbers(data.taken_numbers);
+        else loadTakenShirtNumbers();
+
         if (!data.success) {
           hideProgress();
+          soOriginalStudentId = '';
+          soOriginalNumber = '';
           document.getElementById('so-student-id').value = sid;
+          renderTakenNumberBoxes();
+          validateShirtOnlyNumber();
           notice.textContent = `ยังไม่พบเลขประจำตัว ${sid} ในระบบ — สามารถกรอกชื่อ ห้อง และไซส์ด้านล่างเพื่อลงทะเบียนใหม่ได้เลย`;
           notice.classList.remove('hidden');
           document.getElementById('so-fullname').focus();
@@ -1370,6 +1608,8 @@
       if (!(isDeadlineExpired && publicConfig.enforce_deadline === 'true')) {
         document.getElementById('shirt-order-form').classList.remove('hidden');
       }
+      soOriginalStudentId = String(st.student_id || '').trim();
+      soOriginalNumber = String(st.shirt_number || '').trim();
       document.getElementById('so-student-id').value = st.student_id || '';
       document.getElementById('so-fullname').value = st.fullname || '';
       document.getElementById('so-classroom').value = st.classroom || '';
@@ -1377,11 +1617,14 @@
       document.getElementById('so-shirt-text').value = st.shirt_text || '';
       document.getElementById('so-shirt-number').value = st.shirt_number || '';
       renderShirtOnlySizeButtons();
+      renderTakenNumberBoxes();
       updateShirtOnlyPreview();
     }
 
     function resetShirtOrderForm() {
       soLastSaved = null;
+      soOriginalStudentId = '';
+      soOriginalNumber = '';
       document.getElementById('so-lookup-input').value = '';
       document.getElementById('so-lookup-notice').classList.add('hidden');
       document.getElementById('shirt-order-success').classList.add('hidden');
@@ -1395,6 +1638,7 @@
       document.getElementById('so-shirt-text').value = '';
       document.getElementById('so-shirt-number').value = '';
       renderShirtOnlySizeButtons();
+      renderTakenNumberBoxes();
       updateShirtOnlyPreview();
       document.getElementById('so-student-id').focus();
     }
@@ -1414,8 +1658,12 @@
 
       if (!sid || !fname || !room) return alert('กรุณากรอกเลขประจำตัว ชื่อ-นามสกุล และห้องเรียนให้ครบถ้วน');
       if (!soSelectedSize) return alert('กรุณาเลือกไซส์ชุดกีฬา');
+      if (!validateShirtOnlyNumber()) {
+        document.getElementById('so-shirt-number').focus();
+        return alert(`เบอร์ ${num} มีผู้เลือกไปแล้ว กรุณาเลือกเบอร์อื่น`);
+      }
 
-      showProgress('กำลังบันทึกข้อมูล...', 'บันทึกไซส์ เบอร์ และข้อความสกรีนลง Google Sheets');
+      showProgress('กำลังบันทึกข้อมูล...', 'ตรวจสอบเบอร์ซ้ำและบันทึกลง Google Sheets');
       try {
         const res = await apiPost({
           action: 'saveShirtOrder',
@@ -1428,10 +1676,31 @@
         });
         if (!res.success) {
           hideProgress();
+          if (Array.isArray(res.taken_numbers)) applyTakenShirtNumbers(res.taken_numbers);
+          else loadTakenShirtNumbers();
+          validateShirtOnlyNumber();
           return alert(res.message || 'ไม่สามารถบันทึกการสั่งจองได้');
         }
         await finishProgress('บันทึกการสั่งจองสำเร็จ');
+
+        const prevNorm = (soOriginalStudentId === String(res.student.student_id || '').trim())
+          ? normalizeShirtNum(soOriginalNumber)
+          : '';
+        const nextNorm = normalizeShirtNum(res.student.shirt_number);
+
         soLastSaved = res.student;
+        soOriginalStudentId = String(res.student.student_id || '').trim();
+        soOriginalNumber = String(res.student.shirt_number || '').trim();
+
+        if (Array.isArray(res.taken_numbers)) {
+          applyTakenShirtNumbers(res.taken_numbers);
+        } else {
+          if (prevNorm && prevNorm !== nextNorm) takenShirtNumbers.delete(prevNorm);
+          if (nextNorm) takenShirtNumbers.add(nextNorm);
+          renderTakenNumberBoxes();
+          loadTakenShirtNumbers();
+        }
+
         document.getElementById('so-lookup-notice').classList.add('hidden');
         document.getElementById('shirt-order-form').classList.add('hidden');
         document.getElementById('so-success-summary').innerHTML = `
@@ -1460,6 +1729,9 @@
       showProgress('กำลังค้นหารายชื่อ...', `ตรวจสอบเลขประจำตัว ${studentId}`);
       try {
         const data = await apiGet({ action: 'search', student_id: studentId });
+        if (Array.isArray(data.taken_numbers)) applyTakenShirtNumbers(data.taken_numbers);
+        else loadTakenShirtNumbers();
+
         if (!data.success) {
           hideProgress();
           if (data.config) applyPublicConfig(data.config);
@@ -1528,6 +1800,7 @@
       document.getElementById('shirt-text').value = s.shirt_text || '';
       document.getElementById('shirt-number').value = s.shirt_number || '';
       renderSizeButtons();
+      renderTakenNumberBoxes();
       updateSportswearPreview();
 
       updateAvailabilityAll();
@@ -1573,6 +1846,7 @@
       document.getElementById('svg-shirt-num').textContent = displayNum;
       document.getElementById('svg-short-num').textContent = displayNum;
       document.getElementById('svg-size-badge').textContent = `SIZE ${selectedSize || '-'}`;
+      validatePaymentShirtNumber();
     }
 
     function openLightbox() {
@@ -1832,8 +2106,14 @@
     // ==================== SUBMIT PAYMENT ====================
     async function submitPayment() {
       const bd = getPayBreakdown();
+      const shirtNum = document.getElementById('shirt-number').value.trim();
+
       if (bd.total <= 0) return alert('กรุณาเลือกรายการหรือระบุยอดเงินมากกว่า 0 บาท');
       if (bd.sportswear > 0 && !selectedSize) return alert('กรุณาเลือกไซส์ชุดกีฬาในขั้นตอนที่ 2 ก่อนยืนยันการชำระเงิน');
+      if (!validatePaymentShirtNumber()) {
+        document.getElementById('shirt-number').focus();
+        return alert(`เบอร์ ${shirtNum} มีผู้เลือกไปแล้ว กรุณาเลือกเบอร์อื่น`);
+      }
 
       const directUrl = safeHttpUrl(document.getElementById('slip-direct-url').value);
       if (slipTab === 'upload' && !slipBase64) return alert('กรุณาเลือกรูปสลิปการโอนเงิน');
@@ -1852,23 +2132,39 @@
         pay_graduation: bd.graduation,
         shirt_size: selectedSize,
         shirt_text: document.getElementById('shirt-text').value.trim().toUpperCase(),
-        shirt_number: document.getElementById('shirt-number').value.trim(),
+        shirt_number: shirtNum,
         payment_datetime: payDt.replace('T', ' '),
         slip_url: slipTab === 'url' ? directUrl : '',
         slip_base64: slipTab === 'upload' ? slipBase64 : '',
         note: document.getElementById('payment-note').value.trim()
       };
 
-      showProgress('กำลังบันทึกข้อมูล...', 'สร้างลิงก์สลิปและอัปเดตฐานข้อมูล Google Sheets');
+      showProgress('กำลังบันทึกข้อมูล...', 'ตรวจสอบเบอร์ซ้ำ สร้างลิงก์สลิป และอัปเดตฐานข้อมูล Google Sheets');
       try {
         const data = await apiPost(payload);
         if (!data.success) {
           hideProgress();
+          if (Array.isArray(data.taken_numbers)) applyTakenShirtNumbers(data.taken_numbers);
+          else loadTakenShirtNumbers();
+          validatePaymentShirtNumber();
           return alert(data.message || 'ไม่สามารถบันทึกข้อมูลได้');
         }
         await finishProgress('บันทึกการชำระเงินสำเร็จ');
+
+        const prevNorm = normalizeShirtNum(currentStudent.shirt_number);
         currentStudent = data.student;
         currentHistory = [data.receipt, ...currentHistory];
+        const nextNorm = normalizeShirtNum(data.student.shirt_number);
+
+        if (Array.isArray(data.taken_numbers)) {
+          applyTakenShirtNumbers(data.taken_numbers);
+        } else {
+          if (prevNorm && prevNorm !== nextNorm) takenShirtNumbers.delete(prevNorm);
+          if (nextNorm) takenShirtNumbers.add(nextNorm);
+          renderTakenNumberBoxes();
+          loadTakenShirtNumbers();
+        }
+
         document.getElementById('payment-note').value = '';
         renderWorkspace(false);
         openReceiptModal(data.receipt);
@@ -2112,6 +2408,18 @@
           </div>`;
       }).join('');
 
+      const dupes = getDuplicateNumberMap(adminData.students);
+      const dupAlert = document.getElementById('admin-duplicate-alert');
+      if (dupes.size > 0) {
+        const parts = Array.from(dupes.entries())
+          .sort((a, b) => compareShirtNums(a[0], b[0]))
+          .map(([num, list]) => `เบอร์ ${escapeHtml(num)} (${list.length} คน)`);
+        dupAlert.innerHTML = `<strong class="font-semibold">พบเบอร์เสื้อซ้ำในข้อมูลเดิม ${dupes.size} เบอร์:</strong> ${parts.join(', ')} — กรุณาแจ้งนักเรียนแก้ไขให้ไม่ซ้ำกัน`;
+        dupAlert.classList.remove('hidden');
+      } else {
+        dupAlert.classList.add('hidden');
+      }
+
       const rooms = [...new Set(adminData.students.map(s => s.classroom).filter(Boolean))].sort();
       const rf = document.getElementById('admin-filter-room');
       const curRoom = rf.value;
@@ -2143,6 +2451,7 @@
       const group = document.getElementById('admin-filter-group').value;
       const room = document.getElementById('admin-filter-room').value;
       const status = document.getElementById('admin-filter-status').value;
+      const dupes = getDuplicateNumberMap(adminData.students);
 
       const filtered = adminData.students.filter(s => {
         if (group && s.order_type !== group) return false;
@@ -2167,6 +2476,10 @@
             : s.status === 'ผ่อนชำระ'
               ? 'bg-amber-100 text-amber-800'
               : 'bg-rose-100 text-[#9F1239]';
+        const normNum = normalizeShirtNum(s.shirt_number);
+        const dupBadge = (normNum && dupes.has(normNum))
+          ? ' <span class="inline-block ml-1 px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 text-[10px] font-semibold">ซ้ำ</span>'
+          : '';
         return `
           <tr class="hover:bg-[#FAF8F8]">
             <td class="py-2.5 px-3 font-medium text-[#2D2627]">${escapeHtml(s.student_id)}</td>
@@ -2175,7 +2488,7 @@
               <div class="text-[#2D2627]">${escapeHtml(s.classroom || '-')}</div>
               <span class="inline-block mt-0.5 px-1.5 py-0.5 rounded text-[10px] font-medium ${isShirtOnly ? 'bg-sky-50 text-sky-700' : 'bg-[#F4EFF0] text-[#6B5E60]'}">${escapeHtml(s.order_type)}</span>
             </td>
-            <td class="py-2.5 px-3 text-[#5C5052]">${s.shirt_size ? `<strong>${escapeHtml(s.shirt_size)}</strong> · ${escapeHtml(s.shirt_text || '-')} #${escapeHtml(s.shirt_number || '-')}` : '-'}</td>
+            <td class="py-2.5 px-3 text-[#5C5052]">${(s.shirt_size || s.shirt_number) ? `<strong>${escapeHtml(s.shirt_size || '-')}</strong> · ${escapeHtml(s.shirt_text || '-')} #${escapeHtml(s.shirt_number || '-')}${dupBadge}` : '-'}</td>
             <td class="py-2.5 px-3 text-right">${isShirtOnly ? '<span class="text-[#8C7E80]">-</span>' : `${s.paid_sportswear} <span class="text-[10px] text-[#8C7E80]">/300</span>`}</td>
             <td class="py-2.5 px-3 text-right text-[#6B5E60]">${isShirtOnly ? '<span class="text-[#8C7E80]">-</span>' : `${s.paid_graduation} <span class="text-[10px] text-[#8C7E80]">/350</span>`}</td>
             <td class="py-2.5 px-3 text-right font-semibold ${isShirtOnly ? 'text-[#8C7E80]' : 'text-[#9F1239]'}">${isShirtOnly ? '-' : s.total_paid}</td>
@@ -2239,7 +2552,6 @@
       try {
         const res = await apiPost({ action: 'updateVerifyStatus', password: adminPassword, receipt_no: receiptNo, verify_status: newStatus });
         if (!res.success) {
-          
           hideProgress();
           if (res.unauthorized) return logoutAdmin();
           renderAdminPayments();
@@ -2416,7 +2728,7 @@
       if (!file) return;
       if (!settingsPassword) return logoutSettings();
 
-      showProgress('กำลังอัปโหลดแบบชุดกีฬา...', 'สร้างลิงก์ตรงผ่าน ImgBB');
+      showProgress('กำลังอัปโหลดแบบชุดกีฬา...', 'อัปโหลดรูปภาพและสร้างลิงก์ตรง');
       try {
         const b64 = await compressImageToBase64(file, 1400, 0.88);
         const res = await apiPost({ action: 'uploadDesignImage', password: settingsPassword, image_base64: b64 });
