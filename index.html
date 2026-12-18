@@ -2239,6 +2239,7 @@
       try {
         const res = await apiPost({ action: 'updateVerifyStatus', password: adminPassword, receipt_no: receiptNo, verify_status: newStatus });
         if (!res.success) {
+          
           hideProgress();
           if (res.unauthorized) return logoutAdmin();
           renderAdminPayments();
